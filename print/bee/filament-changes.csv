@@ -1,0 +1,9 @@
+shell,height_mm,first_filament,change_filament_at_mm,changes,changes_with_old_livery
+head_shell,190,yellow,64 92 158,3,91
+body_top,169.1,yellow,36 70 148,3,733
+body_bottom,166.7,yellow,36 70 148,3,697
+body_tail,64.8,yellow,36.8,1,0
+body_front,10,both,honeycomb in the first 2 layers,2,10
+leg_cover_left,46.5,both,honeycomb in the first 2 layers,2,233
+leg_cover_right,46.5,both,honeycomb in the first 2 layers,2,233
+body_rear,48.2,black,none,0,108

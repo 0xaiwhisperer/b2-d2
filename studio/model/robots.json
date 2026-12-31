@@ -1,0 +1,14 @@
+[
+  { "id": "lamp", "name": "Lamp duck", "file": "open-duck" },
+  { "id": "matrix", "name": "Matrix duck", "file": "matrix-duck",
+    "remove": ["v6_lamp_face", "v6_eye_retainer", "v6_ref_glass_lens"],
+    "add": { "head_assembly": [
+      { "file": "v7_matrix_border", "rgba": [0.18, 0.83, 0.35, 1] },
+      { "file": "v7_matrix_window", "rgba": [0.07, 0.08, 0.09, 1] },
+      { "file": "v7_matrix_light_grid", "rgba": [0.14, 0.15, 0.17, 1] },
+      { "file": "v7_matrix_housing", "rgba": [0.93, 0.93, 0.9, 1] },
+      { "file": "v7_ref_matrix_board", "rgba": [0.05, 0.06, 0.07, 1] },
+      { "file": "v7_ref_matrix_leds", "rgba": [0.95, 0.94, 0.88, 1] }
+    ] } },
+  { "id": "bee", "name": "B2-D2, the bee", "file": "b2d2-bee", "from": "matrix", "livery": "bee" }
+]

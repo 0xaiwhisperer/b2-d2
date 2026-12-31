@@ -1,0 +1,34 @@
+[
+  { "name": "Morning walk", "clips": [
+    {"id":"pip-wake_up","shot":"face"},
+    {"id":"pip-hello","shot":"hero"},
+    {"id":"stroll-stroll","shot":"steps"},
+    {"id":"stroll-butterfly","shot":"hero2"},
+    {"id":"stroll-oops_trip","shot":"side"},
+    {"id":"pip-giggle","shot":"eye"},
+    {"id":"stroll-strut","shot":"front"},
+    {"id":"pip-proud_tada","shot":"low"}
+  ] },
+  { "name": "Quick hello", "clips": [
+    {"id":"stroll-strut","shot":"steps"},
+    {"id":"pip-hello","shot":"hero"},
+    {"id":"stroll-twirl","shot":"high"},
+    {"id":"toolkit-photo_pose","shot":"front"}
+  ] },
+  { "name": "Night shift", "clips": [
+    {"id":"toolkit-listening","shot":"face"},
+    {"id":"stroll-sneaky","shot":"low"},
+    {"id":"stroll-startle_backpedal","shot":"hero2"},
+    {"id":"pip-sneeze","shot":"eye"},
+    {"id":"stroll-sleepwalk","shot":"side"},
+    {"id":"toolkit-goodnight","shot":"hero"}
+  ] },
+  { "name": "Moods", "clips": [
+    {"id":"pip-curious_sniff","shot":"hero"},
+    {"id":"pip-startled","shot":"eye"},
+    {"id":"pip-confused","shot":"front"},
+    {"id":"toolkit-thinking","shot":"face"},
+    {"id":"pip-happy_dance","shot":"low"},
+    {"id":"pip-shy","shot":"eye"}
+  ] }
+]

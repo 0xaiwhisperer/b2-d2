@@ -1,0 +1,10 @@
+{
+ "fps": 24, "size": [1920, 1080], "samples": 40, "exposure": -0.1,
+ "shots": [
+  { "type": "room", "motion": "pip-curious_sniff", "seconds": 4 },
+  { "type": "eye", "motion": "pip-startled", "from": 0.5, "seconds": 3 },
+  { "type": "hero", "motion": "pip-sneeze" },
+  { "type": "walk", "motion": "stroll-parade", "from": 0.8, "seconds": 4 },
+  { "type": "night", "motion": "toolkit-goodnight" }
+ ]
+}

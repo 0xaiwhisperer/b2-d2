@@ -1,0 +1,16 @@
+{
+  "name": "duck-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "bee": "node model/liveries/bee.mjs && node build.mjs",
+    "face": "node model/cad/matrix-face/build.mjs && node build.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "manifold-3d": "^4.0.0",
+    "mediabunny": "^1.66.8",
+    "three": "^0.188.0"
+  }
+}

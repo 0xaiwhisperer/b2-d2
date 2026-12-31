@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B2-D2, a little robot with big feelings</title>
+<meta name="description" content="Meet B2-D2: a real, knee-high walking robot that giggles, sulks and sneezes. Built by 0xaiwhisperer. Play with it in 3D.">
+<meta name="theme-color" content="#0a0322">
+<meta property="og:title" content="Meet B2-D2">
+<meta property="og:description" content="A real, knee-high robot that giggles, sulks and sneezes. Play with it in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#moods">Skip to B2-D2's moods</a>
+<canvas id="view" aria-hidden="true"></canvas>
+
+<header>
+  <a class="mark" href="#top" aria-label="B2-D2, top of page"><i></i>B2-D2</a>
+  <details id="ca">
+    <summary>CA <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+    <div class="panel">
+      <b data-ca-name>Contract address</b>
+      <div class="copy"><code data-ca>Not live yet</code><button data-copy disabled>Copy</button></div>
+      <p data-if-soon>The official address will appear here and in the support section.</p>
+    </div>
+  </details>
+  <nav aria-label="Page">
+    <a href="#moods">Moods</a><a href="#inside">Inside</a><a href="#specs">Specs</a><a href="#support">Support</a>
+  </nav>
+  <div class="tools">
+    <button id="pause" class="round" aria-label="Pause motion" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="a" d="M5 3v10M11 3v10"/><path class="b" d="M5 3v10l8-5z"/></svg></button>
+    <button data-sound class="pill" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4 3V3L5 6z"/><path class="wave" d="M11.5 5.5a4 4 0 0 1 0 5"/></svg><span>Sound off</span></button>
+    <a class="pill git" data-link="github">GitHub <small class="soon">soon</small></a>
+  </div>
+</header>
+
+<main id="top">
+  <section id="hero" data-stage="hero">
+    <div class="words">
+      <h1>Meet <br>B2-D2</h1>
+      <svg class="ticks" viewBox="0 0 80 60" aria-hidden="true"><path d="M10 52 4 26M36 46 36 8M62 52 74 24"/></svg>
+      <p class="lead">A real, knee-high robot that struts, sulks, giggles and sneezes. It's looking for friends all over the world.</p>
+      <div class="acts"><a class="btn go" href="#support">Support B2-D2</a><a class="btn" href="#moods">Make it dance</a></div>
+      <p class="by"><img src="img/0xaiwhisperer.webp" width="44" height="44" alt=""> Built by <a data-link="social">@0xaiwhisperer</a></p>
+    </div>
+    <p class="hint">Poke it. Drag to spin it.</p>
+    <div id="load" role="status"><span>Waking B2-D2 up…</span></div>
+  </section>
+
+  <section id="moods" data-stage="moods">
+    <div class="panel side">
+      <h2>It has a mood for that</h2>
+      <p>39 trained motions, each with its own lights and sound.</p>
+      <div id="tabs" role="group" aria-label="Kind of motion"><button data-tab="moods" aria-pressed="true">Moods</button><button data-tab="walks" aria-pressed="false">Walks</button><button data-tab="skills" aria-pressed="false">Skills</button></div>
+      <div id="chips"></div>
+      <div class="now" aria-live="polite"><b id="now-name">Just being</b><p id="now-text">Breathing, looking around, minding its own business.</p><span class="track"><i id="now-bar"></i></span></div>
+      <div class="acts"><button id="surprise" class="btn go">Surprise me</button><button data-sound class="btn" aria-pressed="false"><span>Sound off</span></button></div>
+    </div>
+  </section>
+
+  <section id="inside" data-stage="inside">
+    <div class="stick">
+      <h2>Open it up</h2>
+      <svg id="wires" aria-hidden="true"></svg>
+      <ul id="labels"></ul>
+    </div>
+  </section>
+
+  <section id="specs" data-stage="specs">
+    <div class="panel side">
+      <h2>What it's made of</h2>
+      <table>
+        <tr><th scope="row">Height</th><td>50 cm to the antenna tips</td></tr>
+        <tr><th scope="row">Brain</th><td>Raspberry Pi 5</td></tr>
+        <tr><th scope="row">Muscles</th><td>14 bus servos, plus 2 for the antennas</td></tr>
+        <tr><th scope="row">Balance</th><td>BNO055 motion sensor</td></tr>
+        <tr><th scope="row">Face</th><td>40 mm glass lens in a ring of 36 lights</td></tr>
+        <tr><th scope="row">Voice</th><td>40 mm speaker</td></tr>
+        <tr><th scope="row">Body</th><td>3D printed, from 55 different files</td></tr>
+        <tr><th scope="row">Motion</th><td>39 clips, recorded in a physics simulator</td></tr>
+        <tr><th scope="row">Based on</th><td>Open Duck Mini, an open-source robot</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="support" data-stage="support">
+    <div class="side left">
+      <h2>Walk with it</h2>
+      <p class="lead">B2-D2 has a whole world to see. Here's how you'll be able to help it along.</p>
+      <article class="card">
+        <h3 data-ca-name>Contract address</h3>
+        <div class="copy"><code data-ca>Not live yet</code><button data-copy disabled>Copy</button></div>
+        <p data-if-soon>There is no B2-D2 token yet. Until an address shows up here, any you see elsewhere isn't ours.</p>
+        <p data-if-live>Check that it matches before you do anything with it.</p>
+        <a data-link="token" data-optional>View the token</a>
+      </article>
+      <article class="card">
+        <h3>The build, in the open</h3>
+        <p>Code, motions and printable parts, in one place.</p>
+        <a class="btn" data-link="github">GitHub repo <small class="soon">soon</small></a>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="us"><img src="img/0xaiwhisperer.webp" width="640" height="640" loading="lazy" alt="Cartoon of 0xaiwhisperer, laughing, with an arm around B2-D2"><p><b>0xaiwhisperer</b> and B2-D2</p></div>
+    <div class="qs">
+      <h2>Fair questions</h2>
+      <details><summary>Is B2-D2 a real robot?</summary><p>Yes. This page uses the same 3D parts the real one is printed from. The ink lines, the neon and the glowing pupil are drawn on for the page.</p></details>
+      <details><summary>Are these its real movements?</summary><p>They're the motions trained for the robot, recorded joint by joint in a physics simulator at 50 frames a second. The lights and sounds belong to them too.</p></details>
+      <details><summary>Can I build my own?</summary><p>The GitHub repo will be linked here when it's ready. B2-D2 is based on Open Duck Mini, which is already open source.</p></details>
+      <details><summary>What is the token for?</summary><p>It isn't live yet. What it does, and how it helps the build, will be explained here together with the contract address.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>B2-D2 by <a data-link="social">@0xaiwhisperer</a></p>
+  <p>Based on Open Duck Mini by Antoine Pirrone, Apache 2.0</p>
+  <a href="#top">Back to the top</a>
+</footer>
+</body>
+</html>

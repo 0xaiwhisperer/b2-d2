@@ -1,0 +1,351 @@
+<mujoco model="open_duck_lamp">
+  <compiler angle="radian" meshdir="../meshes"/>
+
+  <size nkey="1"/>
+
+  <asset>
+    <mesh name="usb_c_charger" content_type="model/stl" file="usb_c_charger.stl"/>
+    <mesh name="power_switch" content_type="model/stl" file="power_switch.stl"/>
+    <mesh name="bms" content_type="model/stl" file="bms.stl"/>
+    <mesh name="battery_pack_lid" content_type="model/stl" file="battery_pack_lid.stl"/>
+    <mesh name="bno055" content_type="model/stl" file="bno055.stl"/>
+    <mesh name="roll_bearing" content_type="model/stl" file="roll_bearing.stl"/>
+    <mesh name="trunk_bottom" content_type="model/stl" file="trunk_bottom.stl"/>
+    <mesh name="trunk_top" content_type="model/stl" file="trunk_top.stl"/>
+    <mesh name="board" content_type="model/stl" file="board.stl"/>
+    <mesh name="cell" content_type="model/stl" file="cell.stl"/>
+    <mesh name="holder" content_type="model/stl" file="holder.stl"/>
+    <mesh name="wj-wk00-0123middlecase_56" content_type="model/stl" file="wj-wk00-0123middlecase_56.stl"/>
+    <mesh name="drive_palonier" content_type="model/stl" file="drive_palonier.stl"/>
+    <mesh name="wj-wk00-0124bottomcase_45" content_type="model/stl" file="wj-wk00-0124bottomcase_45.stl"/>
+    <mesh name="wj-wk00-0122topcabinetcase_95" content_type="model/stl" file="wj-wk00-0122topcabinetcase_95.stl"/>
+    <mesh name="passive_palonier" content_type="model/stl" file="passive_palonier.stl"/>
+    <mesh name="lamp_body_top__offwhite" content_type="model/stl" file="lamp_body_top__offwhite.stl"/>
+    <mesh name="lamp_body_top__green" content_type="model/stl" file="lamp_body_top__green.stl"/>
+    <mesh name="lamp_body_top__dark" content_type="model/stl" file="lamp_body_top__dark.stl"/>
+    <mesh name="lamp_body_bottom__offwhite" content_type="model/stl" file="lamp_body_bottom__offwhite.stl"/>
+    <mesh name="lamp_body_bottom__green" content_type="model/stl" file="lamp_body_bottom__green.stl"/>
+    <mesh name="lamp_body_bottom__dark" content_type="model/stl" file="lamp_body_bottom__dark.stl"/>
+    <mesh name="lamp_body_rear__offwhite" content_type="model/stl" file="lamp_body_rear__offwhite.stl"/>
+    <mesh name="lamp_body_rear__green" content_type="model/stl" file="lamp_body_rear__green.stl"/>
+    <mesh name="lamp_body_rear__dark" content_type="model/stl" file="lamp_body_rear__dark.stl"/>
+    <mesh name="lamp_body_tail_cap__green" content_type="model/stl" file="lamp_body_tail_cap__green.stl"/>
+    <mesh name="lamp_body_front__offwhite" content_type="model/stl" file="lamp_body_front__offwhite.stl"/>
+    <mesh name="lamp_body_front__lens" content_type="model/stl" file="lamp_body_front__lens.stl"/>
+    <mesh name="lamp_body_front__green" content_type="model/stl" file="lamp_body_front__green.stl"/>
+    <mesh name="roll_motor_bottom" content_type="model/stl" file="roll_motor_bottom.stl"/>
+    <mesh name="roll_motor_top" content_type="model/stl" file="roll_motor_top.stl"/>
+    <mesh name="left_roll_to_pitch" content_type="model/stl" file="left_roll_to_pitch.stl"/>
+    <mesh name="leg_spacer" content_type="model/stl" file="leg_spacer.stl"/>
+    <mesh name="left_knee_to_ankle_right_sheet" content_type="model/stl" file="left_knee_to_ankle_right_sheet.stl"/>
+    <mesh name="left_knee_to_ankle_left_sheet" content_type="model/stl" file="left_knee_to_ankle_left_sheet.stl"/>
+    <mesh name="lamp_cache_left__offwhite" content_type="model/stl" file="lamp_cache_left__offwhite.stl"/>
+    <mesh name="lamp_cache_left__green" content_type="model/stl" file="lamp_cache_left__green.stl"/>
+    <mesh name="lamp_cache_left__dark" content_type="model/stl" file="lamp_cache_left__dark.stl"/>
+    <mesh name="foot_side" content_type="model/stl" file="foot_side.stl"/>
+    <mesh name="foot_bottom_tpu" content_type="model/stl" file="foot_bottom_tpu.stl"/>
+    <mesh name="foot_bottom_pla" content_type="model/stl" file="foot_bottom_pla.stl"/>
+    <mesh name="foot_top" content_type="model/stl" file="foot_top.stl"/>
+    <mesh name="right_roll_to_pitch" content_type="model/stl" file="right_roll_to_pitch.stl"/>
+    <mesh name="lamp_cache_right__offwhite" content_type="model/stl" file="lamp_cache_right__offwhite.stl"/>
+    <mesh name="lamp_cache_right__green" content_type="model/stl" file="lamp_cache_right__green.stl"/>
+    <mesh name="lamp_cache_right__dark" content_type="model/stl" file="lamp_cache_right__dark.stl"/>
+    <mesh name="neck_left_sheet" content_type="model/stl" file="neck_left_sheet.stl"/>
+    <mesh name="neck_right_sheet" content_type="model/stl" file="neck_right_sheet.stl"/>
+    <mesh name="head_pitch_to_yaw" content_type="model/stl" file="head_pitch_to_yaw.stl"/>
+    <mesh name="head_yaw_to_roll" content_type="model/stl" file="head_yaw_to_roll.stl"/>
+    <mesh name="head_roll_mount" content_type="model/stl" file="head_roll_mount.stl"/>
+    <mesh name="v6_lamp_shell_main" content_type="model/stl" file="v6_lamp_shell_main.stl"/>
+    <mesh name="v6_accent_hood_lip" content_type="model/stl" file="v6_accent_hood_lip.stl"/>
+    <mesh name="v6_livery_blocks" content_type="model/stl" file="v6_livery_blocks.stl"/>
+    <mesh name="v6_livery_pinstripes" content_type="model/stl" file="v6_livery_pinstripes.stl"/>
+    <mesh name="v6_livery_numbers" content_type="model/stl" file="v6_livery_numbers.stl"/>
+    <mesh name="v6_livery_split_front" content_type="model/stl" file="v6_livery_split_front.stl"/>
+    <mesh name="v6_lamp_belly_cover" content_type="model/stl" file="v6_lamp_belly_cover.stl"/>
+    <mesh name="v6_livery_belly" content_type="model/stl" file="v6_livery_belly.stl"/>
+    <mesh name="v6_lamp_bearing_block" content_type="model/stl" file="v6_lamp_bearing_block.stl"/>
+    <mesh name="v6_lamp_shell_rear" content_type="model/stl" file="v6_lamp_shell_rear.stl"/>
+    <mesh name="v6_livery_pinstripe_rear" content_type="model/stl" file="v6_livery_pinstripe_rear.stl"/>
+    <mesh name="v6_livery_split_rear" content_type="model/stl" file="v6_livery_split_rear.stl"/>
+    <mesh name="v6_lamp_rear_cap" content_type="model/stl" file="v6_lamp_rear_cap.stl"/>
+    <mesh name="v6_lamp_face" content_type="model/stl" file="v6_lamp_face.stl"/>
+    <mesh name="v6_eye_retainer" content_type="model/stl" file="v6_eye_retainer.stl"/>
+    <mesh name="v6_lamp_led_carrier" content_type="model/stl" file="v6_lamp_led_carrier.stl"/>
+    <mesh name="v6_lamp_diffuser" content_type="model/stl" file="v6_lamp_diffuser.stl"/>
+    <mesh name="v6_lamp_tray" content_type="model/stl" file="v6_lamp_tray.stl"/>
+    <mesh name="v6_lamp_speaker_plate" content_type="model/stl" file="v6_lamp_speaker_plate.stl"/>
+    <mesh name="v6_lamp_speaker_strap" content_type="model/stl" file="v6_lamp_speaker_strap.stl"/>
+    <mesh name="v6_ref_servo_antenna_left" content_type="model/stl" file="v6_ref_servo_antenna_left.stl"/>
+    <mesh name="v6_ref_servo_antenna_right" content_type="model/stl" file="v6_ref_servo_antenna_right.stl"/>
+    <mesh name="v6_ref_glass_lens" content_type="model/stl" file="v6_ref_glass_lens.stl"/>
+    <mesh name="v6_ref_led_strip" content_type="model/stl" file="v6_ref_led_strip.stl"/>
+    <mesh name="v6_ref_raspberry_pi_5" content_type="model/stl" file="v6_ref_raspberry_pi_5.stl"/>
+    <mesh name="v6_ref_speaker_40mm" content_type="model/stl" file="v6_ref_speaker_40mm.stl"/>
+    <mesh name="v6_lamp_antenna_left" content_type="model/stl" file="v6_lamp_antenna_left.stl"/>
+    <mesh name="v6_lamp_antenna_right" content_type="model/stl" file="v6_lamp_antenna_right.stl"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.01" type="plane" friction="0.6" rgba="0.85 0.87 0.88 1"/>
+    <light pos="0 0 2"/>
+    <body name="trunk_assembly">
+      <inertial pos="-0.0553066 -8.00473e-05 0.039618" quat="0.511313 0.485869 0.490676 0.511593" mass="0.721629" diaginertia="0.00398617 0.00343162 0.00169249"/>
+      <joint name="floating_base" type="free"/>
+      <geom pos="-0.1263 -0.0257 0.0576079" quat="0.5 0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.615686 0.811765 0.929412 1" density="0" mesh="usb_c_charger"/>
+      <geom pos="-0.12034 0 0.0899126" quat="0.901303 0 -0.433189 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.901961 0.901961 0.901961 1" density="0" mesh="power_switch"/>
+      <geom pos="-0.0752028 -0.0249 0.0294899" quat="0.5 0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.231373 0.380392 0.705882 1" density="0" mesh="bms"/>
+      <geom pos="-0.019 0 0.0648909" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.231373 0.380392 0.705882 1" density="0" mesh="battery_pack_lid"/>
+      <geom pos="-0.08711 0 0.0417909" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.615686 0.811765 0.929412 1" density="0" mesh="bno055"/>
+      <geom pos="-0.019 0 0.0648909" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.6 0.6 0.6 1" density="0" mesh="roll_bearing"/>
+      <geom pos="-0.019 0 0.0648909" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.180392 0.180392 0.180392 1" density="0" mesh="trunk_bottom"/>
+      <geom pos="-0.019 0 0.0648909" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.180392 0.180392 0.180392 1" density="0" mesh="trunk_top"/>
+      <geom pos="-0.06349 0.0165 0.0603909" quat="0 0 0 -1" type="mesh" contype="0" conaffinity="0" group="2" rgba="0 0.501961 0 1" density="0" mesh="board"/>
+      <geom pos="-0.019 -0.07 0.0648909" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.6 0.6 0.6 1" density="0" mesh="roll_bearing"/>
+      <geom pos="-0.129625 -0.0105 0.0650134" quat="0 -0.457466 -0.889227 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.615686 0.811765 0.929412 1" density="0" mesh="cell"/>
+      <geom pos="-0.139625 -0.0635245 0.031455" quat="0.707107 0 0.707107 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.647059 0.647059 0.647059 1" density="0" mesh="holder"/>
+      <geom pos="-0.129625 0.0105 1.34322e-05" quat="0.930459 0 0 0.366396" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.615686 0.811765 0.929412 1" density="0" mesh="cell"/>
+      <geom pos="0.001 0.0097 0.0645009" quat="0.707107 0 0.707107 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+      <geom pos="0.001 0.0097 0.0645009" quat="0.707107 0 0.707107 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+      <geom pos="0.001 0.0097 0.0645009" quat="0.707107 0 0.707107 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+      <geom pos="0.001 0.0097 0.0645009" quat="0.707107 0 0.707107 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+      <geom pos="0.001 0.0126 0.0645009" quat="0.707107 0 0.707107 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+      <geom pos="-0.0445 -0.035 0.0553909" quat="0 0 -0.707107 0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+      <geom pos="-0.0445 -0.035 0.0553909" quat="0 0 -0.707107 0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+      <geom pos="-0.0445 -0.035 0.0553909" quat="0 0 -0.707107 0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+      <geom pos="-0.0445 -0.035 0.0553909" quat="0 0 -0.707107 0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+      <geom pos="-0.0445 -0.035 0.0524909" quat="0 0 -0.707107 0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+      <geom pos="-0.0445 0.035 0.0553909" quat="0 0 0.707107 -0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+      <geom pos="-0.0445 0.035 0.0553909" quat="0 0 0.707107 -0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+      <geom pos="-0.0445 0.035 0.0553909" quat="0 0 0.707107 -0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+      <geom pos="-0.0445 0.035 0.0553909" quat="0 0 0.707107 -0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+      <geom pos="-0.0445 0.035 0.0524909" quat="0 0 0.707107 -0.707107" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+      <geom pos="2.63678e-16 8.94467e-19 -6.80012e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.94902 0.94902 0.92549 1" density="0" mesh="lamp_body_top__offwhite"/>
+      <geom pos="1.59595e-16 6.28837e-18 -7.49401e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="lamp_body_top__green"/>
+      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="lamp_body_top__dark"/>
+      <geom pos="3.40006e-16 -6.5916e-25 3.72966e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.94902 0.94902 0.92549 1" density="0" mesh="lamp_body_bottom__offwhite"/>
+      <geom pos="2.84495e-16 4.26515e-25 4.51028e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="lamp_body_bottom__green"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="lamp_body_bottom__dark"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.94902 0.94902 0.92549 1" density="0" mesh="lamp_body_rear__offwhite"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="lamp_body_rear__green"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="lamp_body_rear__dark"/>
+      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="lamp_body_tail_cap__green"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.901961 0.909804 0.890196 1" density="0" mesh="lamp_body_front__offwhite"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.105882 0.168627 0.2 1" density="0" mesh="lamp_body_front__lens"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="lamp_body_front__green"/>
+      <geom size="0.0845 0.055 0.07225" pos="-0.0295 0 0.03575" type="box" group="3" rgba="0.5 0.5 0.5 0.3"/>
+      <geom size="0.045" pos="-0.15 0 0.0365" group="3" rgba="0.5 0.5 0.5 0.3"/>
+      <body name="hip_roll_assembly" pos="-0.019 0.035 0.0459409" quat="1 0 0 0">
+        <inertial pos="0.000795081 -5.46541e-06 -0.03306" quat="0.70723 0.0130258 0.0134112 0.706737" mass="0.06648" diaginertia="2.81818e-05 2.44554e-05 1.42544e-05"/>
+        <joint name="left_hip_yaw" range="-0.523599 0.523599" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+        <geom pos="0 -0.035 0.01905" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.647059 0.647059 0.647059 1" density="0" mesh="roll_motor_bottom"/>
+        <geom pos="0 -0.035 0.01905" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.94902 0.94902 0.92549 1" density="0" mesh="roll_motor_top"/>
+        <geom pos="0.0096 0 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+        <geom pos="0.0096 0 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+        <geom pos="0.0096 0 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+        <geom pos="0.0096 0 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+        <geom pos="0.0125 0 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+        <body name="left_roll_to_pitch_assembly" pos="0.01905 0 -0.046015" quat="0.5 -0.5 -0.5 0.5">
+          <inertial pos="0.0508042 -0.00041105 0.0204704" quat="0.549996 0.448819 0.449902 0.541898" mass="0.07516" diaginertia="4.13874e-05 2.82416e-05 2.5117e-05"/>
+          <joint name="left_hip_roll" range="-0.436332 0.436332" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+          <geom pos="-0.035 -0.065 0.01905" quat="0.5 0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="left_roll_to_pitch"/>
+          <geom pos="0.0647 0 0.00961" quat="0.5 0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+          <geom pos="0.0647 0 0.00961" quat="0.5 0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+          <geom pos="0.0647 0 0.00961" quat="0.5 0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+          <geom pos="0.0647 0 0.00961" quat="0.5 0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+          <geom pos="0.0676 0 0.00961" quat="0.5 0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+          <body name="knee_and_ankle_assembly" pos="0.07415 0 0.03511" quat="0 0.707107 0 -0.707107">
+            <inertial pos="0.0023329 -0.0396449 0.010434" quat="0.574677 0.410679 -0.512299 0.488506" mass="0.119793" diaginertia="0.000225299 0.000214289 7.30411e-05"/>
+            <joint name="left_hip_pitch" range="-1.22173 0.523599" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+            <geom pos="0.01606 0.14365 0.10925" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.647059 0.647059 0.647059 1" density="0" mesh="leg_spacer"/>
+            <geom pos="0.01606 0.14365 0.10915" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="left_knee_to_ankle_right_sheet"/>
+            <geom pos="0.01606 0.14365 0.10915" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="left_knee_to_ankle_left_sheet"/>
+            <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+            <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+            <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+            <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+            <geom pos="0 -0.05315 0.00665" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+            <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.94902 0.94902 0.92549 1" density="0" mesh="lamp_cache_left__offwhite"/>
+            <geom pos="-3.03577e-18 3.05311e-16 2.25514e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="lamp_cache_left__green"/>
+            <geom pos="-9.36751e-17 3.26128e-16 4.25007e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="lamp_cache_left__dark"/>
+            <body name="knee_and_ankle_assembly_2" pos="0 -0.07865 0.0001">
+              <inertial pos="5.01859e-06 -0.0577465 0.0181136" quat="0.708422 0.705789 1.07934e-05 0.00022447" mass="0.07259" diaginertia="4.99575e-05 4.23935e-05 1.8727e-05"/>
+              <joint name="left_knee" range="-1.5708 1.5708" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+              <geom pos="0.01606 0.14365 0.10925" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.647059 0.647059 0.647059 1" density="0" mesh="leg_spacer"/>
+              <geom pos="0.01606 0.14365 0.10915" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="left_knee_to_ankle_right_sheet"/>
+              <geom pos="0.01606 0.14365 0.10915" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="left_knee_to_ankle_left_sheet"/>
+              <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+              <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+              <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+              <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+              <geom pos="0 -0.05315 0.00665" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+              <body name="foot_assembly" pos="0 -0.07865 0.0001">
+                <inertial pos="0.0110718 -0.0246608 0.0190626" quat="0.506105 0.510039 0.489653 0.49392" mass="0.07524" diaginertia="6.74949e-05 6.06095e-05 1.86965e-05"/>
+                <joint name="left_ankle" range="-1.5708 1.5708" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+                <geom pos="0.01606 0.2223 0.10905" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="foot_side"/>
+                <geom pos="0.01656 0.2228 0.10955" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="foot_bottom_tpu"/>
+                <geom pos="0.01656 0.2228 0.10955" quat="0.707107 -0.707107 0 0" type="mesh" rgba="0.168627 0.188235 0.207843 1" mesh="foot_bottom_tpu"/>
+                <geom pos="0.01656 0.2228 0.10955" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="foot_bottom_pla"/>
+                <geom pos="0.01606 0.2223 0.10905" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="foot_top"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hip_roll_assembly_2" pos="-0.019 -0.035 0.0459409" quat="1 0 0 0">
+        <inertial pos="0.000795081 -5.46541e-06 -0.03306" quat="0.70723 0.0130258 0.0134112 0.706737" mass="0.06648" diaginertia="2.81818e-05 2.44554e-05 1.42544e-05"/>
+        <joint name="right_hip_yaw" range="-0.523599 0.523599" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+        <geom pos="0 -0.035 0.01905" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.647059 0.647059 0.647059 1" density="0" mesh="roll_motor_bottom"/>
+        <geom pos="0 -0.035 0.01905" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.94902 0.94902 0.92549 1" density="0" mesh="roll_motor_top"/>
+        <geom pos="0.0096 3.85133e-14 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+        <geom pos="0.0096 3.85168e-14 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+        <geom pos="0.0096 3.8521e-14 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+        <geom pos="0.0096 3.85181e-14 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+        <geom pos="0.0125 3.91026e-14 -0.020515" quat="0.5 -0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+        <body name="right_roll_to_pitch_assembly" pos="0.01905 0 -0.046015" quat="0.5 -0.5 -0.5 0.5">
+          <inertial pos="-0.0508042 -0.000420742 0.0204704" quat="0.449467 0.54204 0.549858 0.449254" mass="0.07516" diaginertia="4.13872e-05 2.82413e-05 2.51163e-05"/>
+          <joint name="right_hip_roll" range="-0.436332 0.436332" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+          <geom pos="0.035 -0.065 0.01905" quat="0.5 0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="right_roll_to_pitch"/>
+          <geom pos="-0.0647 0 0.00961" quat="0.5 -0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+          <geom pos="-0.0647 0 0.00961" quat="0.5 -0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+          <geom pos="-0.0647 0 0.00961" quat="0.5 -0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+          <geom pos="-0.0647 0 0.00961" quat="0.5 -0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+          <geom pos="-0.0676 0 0.00961" quat="0.5 -0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+          <body name="knee_and_ankle_assembly_3" pos="-0.07415 0 0.03511" quat="0.707107 0 0.707107 0">
+            <inertial pos="0.0023329 0.0396449 0.0109644" quat="0.407473 0.574937 -0.491772 0.511442" mass="0.119793" diaginertia="0.000225596 0.000215277 7.37394e-05"/>
+            <joint name="right_hip_pitch" range="-0.523599 1.22173" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+            <geom pos="0.01606 -0.14365 -0.07215" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.647059 0.647059 0.647059 1" density="0" mesh="leg_spacer"/>
+            <geom pos="0.01606 -0.14365 -0.07205" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="left_knee_to_ankle_right_sheet"/>
+            <geom pos="0.01606 -0.14365 -0.07205" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="left_knee_to_ankle_left_sheet"/>
+            <geom pos="0 0.05315 0.02755" quat="0.5 0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+            <geom pos="0 0.05315 0.02755" quat="0.5 0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+            <geom pos="0 0.05315 0.02755" quat="0.5 0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+            <geom pos="0 0.05315 0.02755" quat="0.5 0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+            <geom pos="0 0.05315 0.03045" quat="0.5 0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+            <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.94902 0.94902 0.92549 1" density="0" mesh="lamp_cache_right__offwhite"/>
+            <geom pos="-4.77049e-18 -3.60822e-16 2.68882e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="lamp_cache_right__green"/>
+            <geom pos="-1.00614e-16 -3.46945e-16 4.59702e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="lamp_cache_right__dark"/>
+            <body name="knee_and_ankle_assembly_4" pos="0 0.07865 0.037" quat="0 1 0 0">
+              <inertial pos="5.01859e-06 -0.0577465 0.0181136" quat="0.708422 0.705789 1.07934e-05 0.00022447" mass="0.07259" diaginertia="4.99575e-05 4.23935e-05 1.8727e-05"/>
+              <joint name="right_knee" range="-1.5708 1.5708" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+              <geom pos="0.01606 0.14365 0.10925" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.647059 0.647059 0.647059 1" density="0" mesh="leg_spacer"/>
+              <geom pos="0.01606 0.14365 0.10915" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="left_knee_to_ankle_right_sheet"/>
+              <geom pos="0.01606 0.14365 0.10915" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="left_knee_to_ankle_left_sheet"/>
+              <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+              <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+              <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+              <geom pos="0 -0.05315 0.00955" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+              <geom pos="0 -0.05315 0.00665" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+              <body name="foot_assembly_2" pos="0 -0.07865 0.0001">
+                <inertial pos="0.0110718 -0.0246608 0.0190626" quat="0.506105 0.510039 0.489653 0.49392" mass="0.07524" diaginertia="6.74949e-05 6.06095e-05 1.86965e-05"/>
+                <joint name="right_ankle" range="-1.5708 1.5708" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+                <geom pos="0.01606 0.2223 0.10905" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="foot_side"/>
+                <geom pos="0.01656 0.2228 0.10955" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="foot_bottom_tpu"/>
+                <geom pos="0.01656 0.2228 0.10955" quat="0.707107 -0.707107 0 0" type="mesh" rgba="0.168627 0.188235 0.207843 1" mesh="foot_bottom_tpu"/>
+                <geom pos="0.01656 0.2228 0.10955" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="foot_bottom_pla"/>
+                <geom pos="0.01606 0.2223 0.10905" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="foot_top"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="neck_pitch_assembly" pos="0.001 0.01915 0.0900009" quat="0.707107 0.707107 0 0">
+        <inertial pos="-5.63137e-06 0.0492968 0.0181786" quat="0.70651 0.707703 0.000283172 6.23387e-05" mass="0.06618" diaginertia="3.49456e-05 2.80043e-05 1.70231e-05"/>
+        <joint name="neck_pitch" range="-0.349066 1.13446" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+        <geom pos="-0.02 -0.02511 0.01905" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="neck_left_sheet"/>
+        <geom pos="-0.02 -0.02511 0.01905" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.223529 0.219608 0.219608 1" density="0" mesh="neck_right_sheet"/>
+        <geom pos="0 0.0405 0.00945" quat="0.5 -0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+        <geom pos="0 0.0405 0.00945" quat="0.5 -0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+        <geom pos="0 0.0405 0.00945" quat="0.5 -0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+        <geom pos="0 0.0405 0.00945" quat="0.5 -0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+        <geom pos="0 0.0405 0.00655" quat="0.5 -0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+        <body name="head_pitch_to_yaw" pos="0 0.066 0" quat="1 0 0 0">
+          <inertial pos="-0.00766247 0.026015 0.0186681" quat="0.692632 0.709794 0.0901532 0.091239" mass="0.0169378" diaginertia="9.7861e-06 8.03124e-06 4.28979e-06"/>
+          <joint name="head_pitch" range="-0.785398 0.785398" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+          <geom pos="-0.02 -0.09111 0.01905" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.4 0.4 0.4 1" density="0" mesh="head_pitch_to_yaw"/>
+          <body name="neck_yaw_assembly" pos="0 0.057 0.01905" quat="0.707107 -0.707107 0 0">
+            <inertial pos="0.00412907 3.95745e-06 -0.0222828" quat="-0.00110425 0.66693 -0.00105488 0.745119" mass="0.0918099" diaginertia="7.08927e-05 6.94935e-05 3.06805e-05"/>
+            <joint name="head_yaw" range="-2.79253 2.79253" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+            <geom pos="-0.02 0 -0.14821" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.647059 0.647059 0.647059 1" density="0" mesh="head_yaw_to_roll"/>
+            <geom pos="0.0255 0 -0.00945" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+            <geom pos="0.0255 0 -0.00945" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+            <geom pos="0.0255 0 -0.00945" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+            <geom pos="0.0255 0 -0.00945" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+            <geom pos="0.0255 0 -0.00655" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+            <body name="head_assembly" pos="0.04095 0 -0.01915" quat="0.707107 0 -0.707107 0">
+              <inertial pos="0.0386122 -9.49446e-05 0.0278885" quat="0.999935 6.87871e-05 0.000725697 0.0114078" mass="0.51091" diaginertia="0.00264882 0.00262412 0.000975177"/>
+              <joint name="head_roll" range="-0.523599 0.523599" actuatorfrcrange="-3.23 3.23" armature="0.027" damping="0.56" frictionloss="0.068"/>
+              <geom pos="-0.12906 0 0.06095" quat="0.707107 0 0.707107 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.501961 0.501961 0.501961 1" density="0" mesh="head_roll_mount"/>
+              <geom pos="0 -0.035 0.167325" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.6 0.6 0.6 1" density="0" mesh="roll_bearing"/>
+              <geom pos="0.0255 0 -0.00945" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0123middlecase_56"/>
+              <geom pos="0.0255 0 -0.00945" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="drive_palonier"/>
+              <geom pos="0.0255 0 -0.00945" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0124bottomcase_45"/>
+              <geom pos="0.0255 0 -0.00945" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.247059 0.243137 0.243137 1" density="0" mesh="wj-wk00-0122topcabinetcase_95"/>
+              <geom pos="0.0255 0 -0.00655" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.623529 0.666667 0.701961 1" density="0" mesh="passive_palonier"/>
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.94902 0.94902 0.92549 1" density="0" mesh="v6_lamp_shell_main"/>
+              <geom pos="-3.60822e-16 -3.81165e-20 6.80012e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="v6_accent_hood_lip"/>
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="v6_livery_blocks"/>
+              <geom pos="-2.42861e-16 4.01155e-18 7.97973e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="v6_livery_pinstripes"/>
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="v6_livery_numbers"/>
+              <geom pos="-3.60822e-16 -3.79471e-18 2.84495e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="v6_livery_split_front"/>
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.92549 0.92549 0.901961 1" density="0" mesh="v6_lamp_belly_cover"/>
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="v6_livery_belly"/>
+              <geom pos="-1.42247e-16 0 -7.49401e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.662745 0.690196 0.713726 1" density="0" mesh="v6_lamp_bearing_block"/>
+              <geom pos="-2.56739e-16 1.75362e-22 -7.49401e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.94902 0.94902 0.92549 1" density="0" mesh="v6_lamp_shell_rear"/>
+              <geom pos="-2.28983e-16 -4.98733e-18 -6.10623e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="v6_livery_pinstripe_rear"/>
+              <geom pos="-2.08167e-16 -5.85469e-18 -6.38378e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.188235 0.207843 1" density="0" mesh="v6_livery_split_rear"/>
+              <geom pos="-2.08167e-16 -3.30872e-22 -8.32667e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="v6_lamp_rear_cap"/>
+              <geom pos="-2.08167e-16 -2.56426e-23 3.05311e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.901961 0.909804 0.890196 1" density="0" mesh="v6_lamp_face"/>
+              <geom pos="-3.1225e-16 3.46945e-18 4.71845e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.137255 0.14902 0.168627 1" density="0" mesh="v6_eye_retainer"/>
+              <geom pos="-3.1225e-16 1.30281e-23 3.747e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.772549 0.796078 0.819608 1" density="0" mesh="v6_lamp_led_carrier"/>
+              <geom pos="-3.1225e-16 -1.03398e-24 4.57967e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.847059 0.952941 0.968627 1" density="0" mesh="v6_lamp_diffuser"/>
+              <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.682353 0.733333 0.768627 1" density="0" mesh="v6_lamp_tray"/>
+              <geom pos="-1.17961e-16 1.86802e-27 -6.93889e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.529412 0.580392 0.639216 1" density="0" mesh="v6_lamp_speaker_plate"/>
+              <geom pos="-8.1532e-17 0 -5.55112e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.603922 0.654902 0.709804 1" density="0" mesh="v6_lamp_speaker_strap"/>
+              <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.227451 0.333333 1" density="0" mesh="v6_ref_servo_antenna_left"/>
+              <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.168627 0.227451 0.333333 1" density="0" mesh="v6_ref_servo_antenna_right"/>
+              <geom pos="-3.26128e-16 -2.51463e-22 5.27356e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.105882 0.168627 0.2 1" density="0" mesh="v6_ref_glass_lens"/>
+              <geom pos="-3.1225e-16 0 4.44089e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.909804 0.886275 0.784314 1" density="0" mesh="v6_ref_led_strip"/>
+              <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.490196 0.313726 1" density="0" mesh="v6_ref_raspberry_pi_5"/>
+              <geom pos="-8.1532e-17 2.97785e-23 -6.80012e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.231373 0.231373 0.254902 1" density="0" mesh="v6_ref_speaker_40mm"/>
+              <geom size="0.0605 0.082" pos="0.03894 0 0.01695" type="cylinder" group="3" rgba="0.5 0.5 0.5 0.3"/>
+              <geom size="0.05" pos="0.03894 0 0.12295" group="3" rgba="0.5 0.5 0.5 0.3"/>
+              <body name="left_antenna_holder" pos="0.07494 0.0579 0.05945">
+                <inertial pos="0.0260699 0.000890274 0" quat="0.497201 0.497201 0.502783 0.502783" mass="0.0032" diaginertia="1.82789e-06 1.80599e-06 3.02498e-08"/>
+                <joint name="left_antenna" range="-2.0944 1.5708" actuatorfrcrange="-0.2 0.2" armature="0.001" damping="0.02" frictionloss="0.005" axis="0 1 0"/>
+                <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="v6_lamp_antenna_left"/>
+              </body>
+              <body name="right_antenna_holder" pos="0.07494 -0.0579 0.05945">
+                <inertial pos="0.0260699 -0.000890274 0" quat="0.502783 0.502783 0.497201 0.497201" mass="0.0032" diaginertia="1.82789e-06 1.80599e-06 3.02498e-08"/>
+                <joint name="right_antenna" range="-2.0944 1.5708" actuatorfrcrange="-0.2 0.2" armature="0.001" damping="0.02" frictionloss="0.005" axis="0 1 0"/>
+                <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.184314 0.831373 0.352941 1" density="0" mesh="v6_lamp_antenna_right"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="left_hip_yaw" joint="left_hip_yaw" ctrlrange="-0.523599 0.523599" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="left_hip_roll" joint="left_hip_roll" ctrlrange="-0.436332 0.436332" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="left_hip_pitch" joint="left_hip_pitch" ctrlrange="-1.22173 0.523599" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="left_knee" joint="left_knee" ctrlrange="-1.5708 1.5708" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="left_ankle" joint="left_ankle" ctrlrange="-1.5708 1.5708" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="right_hip_yaw" joint="right_hip_yaw" ctrlrange="-0.523599 0.523599" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="right_hip_roll" joint="right_hip_roll" ctrlrange="-0.436332 0.436332" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="right_hip_pitch" joint="right_hip_pitch" ctrlrange="-0.523599 1.22173" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="right_knee" joint="right_knee" ctrlrange="-1.5708 1.5708" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="right_ankle" joint="right_ankle" ctrlrange="-1.5708 1.5708" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="neck_pitch" joint="neck_pitch" ctrlrange="-0.349066 1.13446" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="head_pitch" joint="head_pitch" ctrlrange="-0.785398 0.785398" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="head_yaw" joint="head_yaw" ctrlrange="-2.79253 2.79253" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="head_roll" joint="head_roll" ctrlrange="-0.523599 0.523599" forcerange="-3.23 3.23" input="pos" biastype="affine" gainprm="13.37" biasprm="0 -13.37"/>
+    <general name="left_antenna" joint="left_antenna" ctrlrange="-2.0944 1.5708" forcerange="-0.2 0.2" input="pos" biastype="affine" gainprm="2" biasprm="0 -2"/>
+    <general name="right_antenna" joint="right_antenna" ctrlrange="-2.0944 1.5708" forcerange="-0.2 0.2" input="pos" biastype="affine" gainprm="2" biasprm="0 -2"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0.17 1 0 0 0 0.002 0.053 -0.63 1.368 -0.784 -0.003 -0.065 0.635 1.379 -0.796 0 0 0 0 0 0" ctrl="0.002 0.053 -0.63 1.368 -0.784 -0.003 -0.065 0.635 1.379 -0.796 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

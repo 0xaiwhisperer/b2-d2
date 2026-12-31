@@ -1,0 +1,6 @@
+exports/
+node_modules/
+tools/
+assets/
+__pycache__/
+.cinema-*/

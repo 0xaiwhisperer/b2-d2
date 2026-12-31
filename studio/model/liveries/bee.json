@@ -1,0 +1,117 @@
+{
+ "colours": {
+  "a": "#ffb200",
+  "b": "#1b1c1f"
+ },
+ "swap": {
+  "v6_lamp_shell_main": [
+   {
+    "file": "bee_head_shell__a",
+    "role": "a"
+   },
+   {
+    "file": "bee_head_shell__b",
+    "role": "b"
+   }
+  ],
+  "v6_accent_hood_lip": [],
+  "lamp_body_top__offwhite": [
+   {
+    "file": "bee_body_top__a",
+    "role": "a"
+   },
+   {
+    "file": "bee_body_top__b",
+    "role": "b"
+   }
+  ],
+  "lamp_body_top__green": [],
+  "lamp_body_top__dark": [],
+  "lamp_body_bottom__offwhite": [
+   {
+    "file": "bee_body_bottom__a",
+    "role": "a"
+   },
+   {
+    "file": "bee_body_bottom__b",
+    "role": "b"
+   }
+  ],
+  "lamp_body_bottom__green": [],
+  "lamp_body_bottom__dark": [],
+  "lamp_body_tail_cap__green": [
+   {
+    "file": "bee_body_tail__a",
+    "role": "a"
+   },
+   {
+    "file": "bee_body_tail__b",
+    "role": "b"
+   }
+  ],
+  "lamp_body_front__offwhite": [
+   {
+    "file": "bee_body_front__a",
+    "role": "a"
+   },
+   {
+    "file": "bee_body_front__b",
+    "role": "b"
+   }
+  ],
+  "lamp_body_front__lens": [],
+  "lamp_body_front__green": [],
+  "lamp_cache_left__offwhite": [
+   {
+    "file": "bee_leg_cover_left__a",
+    "role": "a"
+   },
+   {
+    "file": "bee_leg_cover_left__b",
+    "role": "b"
+   }
+  ],
+  "lamp_cache_left__green": [],
+  "lamp_cache_left__dark": [],
+  "lamp_cache_right__offwhite": [
+   {
+    "file": "bee_leg_cover_right__a",
+    "role": "a"
+   },
+   {
+    "file": "bee_leg_cover_right__b",
+    "role": "b"
+   }
+  ],
+  "lamp_cache_right__green": [],
+  "lamp_cache_right__dark": [],
+  "lamp_body_rear__offwhite": [
+   {
+    "file": "bee_body_rear__b",
+    "role": "b"
+   }
+  ],
+  "lamp_body_rear__green": [],
+  "lamp_body_rear__dark": []
+ },
+ "a": [
+  "v7_matrix_border",
+  "v6_lamp_belly_cover",
+  "v6_lamp_rear_cap",
+  "foot_top",
+  "foot_side"
+ ],
+ "keep": [
+  "v6_lamp_diffuser",
+  "v7_matrix_window"
+ ],
+ "remove": [
+  "v6_livery_blocks",
+  "v6_livery_pinstripes",
+  "v6_livery_numbers",
+  "v6_livery_split_front",
+  "v6_livery_belly",
+  "v6_livery_pinstripe_rear",
+  "v6_livery_split_rear"
+ ]
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duck Studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/", "mediabunny": "/mediabunny/mediabunny.min.mjs" } }</script>
+</head>
+<body>
+<aside id="parts">
+  <h1>Duck Studio</h1>
+  <select id="robot" aria-label="Robot"></select>
+  <input id="search" type="search" placeholder="Find a part" aria-label="Find a part">
+  <div id="kinds" class="row" role="group" aria-label="Show in the 3D view">
+    <label><input type="checkbox" value="printed" checked> Printed</label>
+    <label><input type="checkbox" value="bought" checked> Hardware</label>
+    <label><input type="checkbox" value="livery" checked> Livery</label>
+  </div>
+  <div id="tree"></div>
+</aside>
+<main>
+ <div id="stage">
+  <canvas id="view"></canvas>
+  <p id="status" role="status">Loading the duck…</p>
+  <div id="bar" class="row">
+    <button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="hero">Three-quarter</button>
+    <button id="showall">Show all</button>
+  </div>
+ </div>
+ <section id="take" aria-label="Animation">
+  <div class="row">
+    <button id="t-play" class="main" disabled>Play</button>
+    <span id="t-time"></span>
+    <input id="t-seek" type="range" min="0" step="0.02" value="0" aria-label="Position in the animation">
+    <label><input id="t-sound" type="checkbox" checked> Sound</label>
+    <label><input id="t-marks" type="checkbox" checked> Floor marks</label>
+    <label><input id="t-loop" type="checkbox"> Loop</label>
+    <select id="t-camera" aria-label="Camera"><option value="follow">Camera follows</option><option value="swing">Slow swing</option><option value="still">Camera stays put</option></select>
+  </div>
+  <div id="t-clips"></div>
+  <div class="row shot">
+    <label>Shot <select id="t-shot" disabled><option value="">Same shot as before</option><option value="view" hidden>Your own view</option></select></label>
+    <button id="t-view" disabled title="Drag the duck to the view you want, then keep it for the motion that is showing">Use this view</button>
+    <button id="t-nocuts" disabled>No cuts</button>
+  </div>
+  <p id="t-empty" hidden>Add a motion, or start from a ready-made reel.</p>
+  <div class="row">
+    <select id="t-add" aria-label="Add a motion"><option value="">Add a motion…</option></select>
+    <select id="t-reels" aria-label="Load a reel"><option value="">Load a reel…</option></select>
+    <button id="t-left" disabled>Earlier</button><button id="t-right" disabled>Later</button><button id="t-remove" disabled>Remove</button><button id="t-clear" disabled>Clear all</button>
+    <span class="gap"></span>
+    <button id="t-stop" hidden>Stop</button><button id="t-video" disabled>Save video</button><button id="t-glb" disabled>Save GLB</button>
+  </div>
+ </section>
+</main>
+<aside id="tools">
+  <section>
+    <h2 id="sel-name">Nothing selected</h2>
+    <div id="sel-info"><p>Click a part on the duck or in the list. Ctrl-click adds more.</p></div>
+    <div class="row"><button id="isolate" disabled>Isolate</button><button id="hide" disabled>Hide</button><button id="clear" disabled>Clear</button></div>
+  </section>
+  <section id="colour-box" hidden>
+    <h2>Filaments</h2>
+    <div class="row"><label>First <input id="colour-a" type="color"></label><label>Second <input id="colour-b" type="color"></label><button id="colour-reset">Reset</button></div>
+  </section>
+  <section id="face-box" hidden>
+    <h2>Face</h2>
+    <div id="faces" role="group" aria-label="Expression"></div>
+  </section>
+  <section>
+    <h2>Extract</h2>
+    <p id="scope"></p>
+    <button id="x-stl" class="main">STL for printing (mm)</button>
+    <button id="x-posed">One STL, assembled in this pose</button>
+    <button id="x-glb">GLB with colours and joints</button>
+  </section>
+  <section>
+    <h2>Photo</h2>
+    <label class="slide">Lighting<select id="look"></select></label>
+    <label class="slide">Angle<select id="angle"></select></label>
+    <label class="slide">Format<select id="format"></select></label>
+    <div id="backdrops" class="row" role="group" aria-label="Backdrop"></div>
+    <label class="slide">Lamp glow<input id="glow" type="range" min="0" max="3" step="0.05" value="0"></label>
+    <label class="slide">Lamp colour<input id="glow-colour" type="color" value="#ffd9a0"></label>
+    <label class="slide">Explode<input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <label><input id="transparent" type="checkbox"> Transparent background</label>
+    <button id="photo">Save this photo (PNG)</button>
+    <details id="batch-box">
+      <summary>Batch</summary>
+      <p>Every ticked lighting, angle and format, in the current pose. Long side 3840 px.</p>
+      <fieldset id="b-looks"><legend>Lighting</legend></fieldset>
+      <fieldset id="b-angles"><legend>Angles</legend></fieldset>
+      <fieldset id="b-formats"><legend>Formats</legend></fieldset>
+      <label class="slide">Backdrop<select id="b-backdrop"><option value="look">Own per lighting</option><option value="current">Showing now</option><option value="clear">Transparent</option></select></label>
+      <div class="row"><button id="batch" class="main"></button><button id="batch-stop" hidden>Stop</button></div>
+    </details>
+  </section>
+  <section>
+    <h2>Pose</h2>
+    <div class="row"><button id="home">Standing</button><button id="zero">All zero</button></div>
+    <div id="joints"></div>
+  </section>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
