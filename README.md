@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/hero.webp" width="100%" alt="B2-D2, a small white and green robot with one big round eye, dancing in front of a neon ring"></p>
+<p align="center"><img src="docs/images/hero.webp" width="100%" alt="BP-7, a small white and green robot with one big round eye, dancing in front of a neon ring"></p>
 
 <p align="center">
 <b><a href="#spin-it-around">3D model</a></b> &nbsp;·&nbsp;
@@ -8,15 +8,15 @@
 <b><a href="#run-it-on-your-computer">Run it</a></b>
 </p>
 
-B2-D2 is a real walking robot, about as tall as your knee. It has one glass eye, a ring of 36 lights around it, two antennas for eyebrows and a speaker for a voice. It struts, sulks, giggles, dozes off and sneezes.
+BP-7 is a real walking robot, about as tall as your knee. It has one glass eye, a ring of 36 lights around it, two antennas for eyebrows and a speaker for a voice. It struts, sulks, giggles, dozes off and sneezes.
 
 This repo holds its full 3D model, the files to print it, 57 motions with their lights and sounds, a studio to pose and film it in, and its website.
 
-<p align="center"><img src="docs/images/film.webp" width="100%" alt="Short film of B2-D2 dancing on a sideboard in the sun, walking across a wooden floor, and standing by a lamp at night"></p>
+<p align="center"><img src="docs/images/film.webp" width="100%" alt="Short film of BP-7 dancing on a sideboard in the sun, walking across a wooden floor, and standing by a lamp at night"></p>
 <table><tr>
-<td width="33%"><img src="docs/images/film-shelf.webp" alt="B2-D2 on a sideboard in evening sun"></td>
-<td width="33%"><img src="docs/images/film-walk.webp" alt="B2-D2 walking across a wooden floor"></td>
-<td width="33%"><img src="docs/images/film-lamp.webp" alt="B2-D2 beside a glowing lamp at night"></td>
+<td width="33%"><img src="docs/images/film-shelf.webp" alt="BP-7 on a sideboard in evening sun"></td>
+<td width="33%"><img src="docs/images/film-walk.webp" alt="BP-7 walking across a wooden floor"></td>
+<td width="33%"><img src="docs/images/film-lamp.webp" alt="BP-7 beside a glowing lamp at night"></td>
 </tr></table>
 <p align="center"><sub>Rendered in Blender from the same 3D model you'd print.</sub></p>
 
@@ -25,7 +25,7 @@ This repo holds its full 3D model, the files to print it, 57 motions with their 
 Drag to turn it, scroll to zoom. This is a light version of the model, so the page loads quickly.
 
 ```stl
-solid B2-D2
+solid BP-7
 facet normal 0.18 0.04 -0.98
 outer loop
 vertex -44 -58.2 6.7
@@ -23098,16 +23098,16 @@ vertex 41.6 45.9 499.1
 vertex 46.8 35.7 503.7
 endloop
 endfacet
-endsolid B2-D2
+endsolid BP-7
 ```
 
-Want the detail? Open **[docs/b2-d2.stl](docs/b2-d2.stl)** in GitHub's own 3D viewer, or take **[docs/b2-d2.glb](docs/b2-d2.glb)** into Blender: it has the colours, and every joint moves.
+Want the detail? Open **[docs/bp-7.stl](docs/bp-7.stl)** in GitHub's own 3D viewer, or take **[docs/bp-7.glb](docs/bp-7.glb)** into Blender: it has the colours, and every joint moves.
 
-<p align="center"><img src="docs/images/design.webp" width="100%" alt="Front, side and back views of B2-D2: 50 cm tall, 26 cm wide, 33 cm long"></p>
+<p align="center"><img src="docs/images/design.webp" width="100%" alt="Front, side and back views of BP-7: 50 cm tall, 26 cm wide, 33 cm long"></p>
 
 ## What's inside
 
-<p align="center"><img src="docs/images/exploded.webp" width="720" alt="B2-D2 coming apart into its shells, lens, light ring, computer, servos and feet, then closing up again"></p>
+<p align="center"><img src="docs/images/exploded.webp" width="720" alt="BP-7 coming apart into its shells, lens, light ring, computer, servos and feet, then closing up again"></p>
 
 | | |
 |:--|:--|
@@ -23163,7 +23163,7 @@ npm run build
 npm start        # http://localhost:4646
 ```
 
-**The website:** B2-D2 as a cartoon you can poke.
+**The website:** BP-7 as a cartoon you can poke.
 
 ```sh
 cd site
@@ -23171,18 +23171,18 @@ npm install
 npm start        # http://localhost:4748
 ```
 
-<p align="center"><img src="docs/images/planet.webp" width="100%" alt="Cartoon B2-D2 strutting around a tiny planet with crystals and little houses"></p>
+<p align="center"><img src="docs/images/planet.webp" width="100%" alt="Cartoon BP-7 strutting around a tiny planet with crystals and little houses"></p>
 
 ## Coming next
 
-- [ ] The Isaac Sim pipeline that B2-D2's motions come from
+- [ ] The Isaac Sim pipeline that BP-7's motions come from
 
 ## Made by
 
-<img src="docs/images/maker.webp" width="150" align="left" alt="Cartoon of 0xaiwhisperer, laughing, with an arm around B2-D2">
+<img src="docs/images/maker.webp" width="150" align="left" alt="Cartoon of 0xaiwhisperer, laughing, with an arm around BP-7">
 
 **[@0xaiwhisperer](https://github.com/0xaiwhisperer)**
 
-B2-D2 is based on [Open Duck Mini](https://github.com/apirrone/Open_Duck_Mini) by Antoine Pirrone, used under the [Apache 2.0 licence](studio/model/LICENSE_Open_Duck_Mini_Apache-2.0.txt), with a new head, body and personality.
+BP-7 is based on [Open Duck Mini](https://github.com/apirrone/Open_Duck_Mini) by Antoine Pirrone, used under the [Apache 2.0 licence](studio/model/LICENSE_Open_Duck_Mini_Apache-2.0.txt), with a new head, body and personality.
 
 <br clear="left">

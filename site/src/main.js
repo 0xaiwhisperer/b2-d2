@@ -230,6 +230,6 @@ async function start() {
     if (glowTick++ % 5 === 0) $('#now-bar').style.transform = `scaleX(${robot.playing?.id === 'pip-idle' ? 0 : Math.min(1, robot.time / robot.length)})`;
   }
   requestAnimationFrame(frame);
-  window.b2d2 = { robot, world, perform, tick(s, dt = 1 / 60) { for (let i = 0; i < s / dt; i++) { follow(); eyes(); world.update(dt); } world.render(); }, get stage() { return stage; }, get gen() { return gen; } }; // for the console and tests
+  window.bp7 = { robot, world, perform, tick(s, dt = 1 / 60) { for (let i = 0; i < s / dt; i++) { follow(); eyes(); world.update(dt); } world.render(); }, get stage() { return stage; }, get gen() { return gen; } }; // for the console and tests
 }
 start();

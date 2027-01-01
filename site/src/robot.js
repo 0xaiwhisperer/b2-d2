@@ -1,4 +1,4 @@
-// B2-D2 itself: the real robot's parts and joints, and the player that moves them with its trained motions.
+// BP-7 itself: the real robot's parts and joints, and the player that moves them with its trained motions.
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { shared, toonMaterial, depthMaterial, lineMaterial } from './shaders.js';
@@ -11,7 +11,7 @@ const UP = new THREE.Vector3(0, 0, 1);
 
 export async function loadRobot(progress) {
   const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
-  const [spec, res] = await Promise.all([get('b2d2.json').then((r) => r.json()), get('b2d2.bin'), MeshoptDecoder.ready]);
+  const [spec, res] = await Promise.all([get('bp7.json').then((r) => r.json()), get('bp7.bin'), MeshoptDecoder.ready]);
   const whole = spec.links.at(-1).index, total = whole[0] + whole[1], data = new Uint8Array(total + 8), reader = res.body.getReader();
   for (let at = 0; ;) { const { done, value } = await reader.read(); if (done) break; data.set(value, at); at += value.length; progress(Math.min(1, at / total)); }
 

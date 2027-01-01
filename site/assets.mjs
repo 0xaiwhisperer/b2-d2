@@ -74,8 +74,8 @@ for (const link of robot.links) {
     extra: push(MeshoptEncoder.encodeVertexBuffer(extra, unique, 8)), index: push(MeshoptEncoder.encodeIndexBuffer(u8(idx), idx.length, 4)) });
 }
 const r4 = (a) => a.map((x) => +x.toFixed(4));
-fs.writeFileSync(path.join(out, 'b2d2.bin'), Buffer.concat(blobs));
-fs.writeFileSync(path.join(out, 'b2d2.json'), JSON.stringify({ root: robot.root, joints: robot.joints, links, soles,
+fs.writeFileSync(path.join(out, 'bp7.bin'), Buffer.concat(blobs));
+fs.writeFileSync(path.join(out, 'bp7.json'), JSON.stringify({ root: robot.root, joints: robot.joints, links, soles,
   items: robot.items.map((i, k) => ({ id: i.id, stem: i.stem, link: i.link, region: i.region, name: i.name, kind: i.kind, min: r4(boxes[k].min.toArray()), max: r4(boxes[k].max.toArray()) })) }));
 console.log(`model: ${before} -> ${triangles} triangles, ${(offset / 1e6).toFixed(2)} MB`);
 
@@ -107,7 +107,7 @@ for (const clip of index) {
     if (vivid > best) { best = vivid; color = c; }
   }
   const lift = 235 / Math.max(...color);
-  list.push({ id: clip.id, walk: clip.walk, frames: n, color: '#' + color.map((x) => Math.round(Math.min(255, x * lift)).toString(16).padStart(2, '0')).join(''), desc: clip.desc.replaceAll('Pip', 'B2-D2') });
+  list.push({ id: clip.id, walk: clip.walk, frames: n, color: '#' + color.map((x) => Math.round(Math.min(255, x * lift)).toString(16).padStart(2, '0')).join(''), desc: clip.desc.replaceAll('Pip', 'BP-7') });
 }
 fs.writeFileSync(path.join(out, 'motions', 'index.json'), JSON.stringify(list));
 console.log(`${list.length} motions, ${(bytes / 1e6).toFixed(1)} MB; sound ${(sound / 1e6).toFixed(1)} MB`);

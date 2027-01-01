@@ -1,4 +1,4 @@
-# B2-D2 site
+# BP-7 site
 
 A static site: the real robot in 3D, drawn like the 0xaiwhisperer picture, with its 39 motions.
 

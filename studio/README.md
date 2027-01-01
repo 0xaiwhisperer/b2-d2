@@ -73,7 +73,7 @@ LED strip. Body, legs, joints and motions are the lamp duck's.
 - `model/robots.json` lists the robots, each a set of parts to remove and add. The build writes the first to `exports/`, others to `exports/<id>/`.
 - The films in `cinema/` still use the lamp duck.
 
-## B2-D2, the bee: a livery in two filaments
+## BP-7, the bee: a livery in two filaments
 
 The third robot is the Matrix duck dressed as a bee. Every printed part is one of two filaments, and the colour is in the part itself, not
 a skin drawn on top. The *Filaments* pickers in the studio try other pairs. Three parts are neither: the LED diffuser (white or clear, it has
