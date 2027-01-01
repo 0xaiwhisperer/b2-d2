@@ -23163,7 +23163,7 @@ npm run build
 npm start        # http://localhost:4646
 ```
 
-**The website:** BP-7 as a cartoon you can poke.
+**The website:** BP-7 as a cartoon you can poke, live at [bp7.bot](https://bp7.bot).
 
 ```sh
 cd site

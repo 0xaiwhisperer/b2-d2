@@ -8,7 +8,7 @@ A static site: the real robot in 3D, drawn like the 0xaiwhisperer picture, with 
 
 **Contract address, GitHub and profile link:** fill in `src/config.js`. Links must start with `https://`. Everything marked "soon" switches on by itself.
 
-**Before launch:** link previews need a full address, so change `img/share.jpg` in the `og:image` line of `index.html` to `https://your-domain/img/share.jpg`.
+**Hosting:** live at https://bp7.bot on Vercel (`vercel.json`). If the address changes, change it in the `og:` and `canonical` lines of `index.html` too.
 
 - `index.html`, `style.css`: words and layout
 - `src/main.js`: page behaviour, names and eyes for each motion, labels
