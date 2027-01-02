@@ -70,8 +70,9 @@ function next(done) {
 }
 function arrive(to) {
   stage = to;
+  if (to !== 'hero') refine();
   for (const a of all('nav a')) a.ariaCurrent = a.hash === `#${to}` ? 'true' : null;
-  if (reduced.matches || world.entering) return;
+  if (!robot || reduced.matches || world.entering) return;
   if (to === 'support') perform('stroll-stroll', { fadeIn: 0.5 });
   else if (to === 'moods' && !chosen) perform('pip-happy_dance');
   else if (to === 'specs') perform('toolkit-thinking');
@@ -180,56 +181,76 @@ function follow() {
   world.place(s.id, n.id, t, Math.min(1, p / 0.42) * Math.max(0, 1 - after * 1.25));
   const here = t > 0.5 ? n.id : s.id;
   if (here !== stage) arrive(here);
-  drawLabels(p, inside.el.getBoundingClientRect());
+  if (robot) drawLabels(p, inside.el.getBoundingClientRect());
 }
 
 function eyes() {
-  const c = robot.playing, e = c && EYES[c.id], k = c ? robot.time / robot.length : 0;
+  const c = robot?.playing, e = c && EYES[c.id], k = c ? robot.time / robot.length : 0;
   world.eye = e && k >= e[1] && k <= e[2] ? e[0] : 'open';
 }
 
-async function start() {
-  const bar = $('#load');
-  try {
-    robot = await loadRobot((p) => { bar.style.setProperty('--p', p); });
-    world = createWorld($('#view'), robot);
-  } catch (e) { console.error(e); document.documentElement.classList.add('flat'); bar.remove(); return; }
-  const items = robot.spec.items;
-  for (const l of labels) l.item = items.findIndex((i) => i.stem === l.stem && (!l.link || i.link === l.link));
-  const same = (a, b) => items[a].stem === items[b].stem || (items[b].stem === 'v6_lamp_diffuser' && items[a].stem === 'v6_ref_led_strip') || (/antenna/.test(items[b].stem) && /antenna/.test(items[a].stem));
-  world.kin = same;
-  world.resize();
-  await robot.play('pip-idle');
-  robot.update(0, true); robot.update(0, true);
-  world.plan();
-  robot.onEnd = next;
-  picker(); hands(); measure();
-  let last = performance.now();
-  addEventListener('resize', () => { for (const l of labels) { l.side = 0; l.el.removeAttribute('style'); } world.resize(); measure(); });
-  new ResizeObserver(measure).observe(document.body);
+// The full-detail robot takes over once the entrance is done, or as soon as someone scrolls on
+let refined = false;
+function refine() { if (refined || !robot) return; refined = true; robot.refine().catch((e) => { refined = false; console.warn(e); }); }
 
-  // It steps out of the picture to meet you
-  if (!reduced.matches && scrollY < innerHeight * 0.4) {
-    await Promise.all([robot.clip('stroll-stroll'), robot.clip('pip-hello')]).catch(() => {});
-    world.entering = true;
-    world.back = -0.66;
-    await robot.play('stroll-stroll', { fadeIn: 0.01 });
-  }
-  document.documentElement.classList.add('ready');
-  let glowTick = 0;
-  function frame(time) {
-    requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (time - last) / 1000), gap = time - last;
-    last = time;
-    const covered = $('#faq').getBoundingClientRect().top <= 0;
-    if (document.hidden || covered || dt <= 0) return;
-    follow(); eyes();
-    world.update(dt, { still: paused || (reduced.matches && robot.playing?.id === 'pip-idle'), reduced: reduced.matches });
+async function start() {
+  const root = document.documentElement;
+  // First the recording gets the connection to itself, then the robot downloads while it plays
+  if (window.clip && clip.readyState < 3) await new Promise((ok) => { for (const e of ['canplay', 'error']) clip.addEventListener(e, ok, { once: true }); setTimeout(ok, 2500); });
+  const coming = loadRobot();
+  coming.catch(() => {});
+  // Waking the graphics card can freeze the picture for a second. The recording plays first, and the wait falls where BP-7 has arrived and stands still
+  if (window.clip) await new Promise((ok) => {
+    const begun = performance.now(), look = setInterval(() => { if (clip.currentTime >= 1.25 || clip.error || (clip.currentTime === 0 && performance.now() - begun > 1800)) { clearInterval(look); ok(); } }, 30);
+  });
+  try {
+    world = await createWorld($('#view'));
+    world.resize(); measure(); follow();
+    world.update(0, { reduced: reduced.matches });
+    await world.warm();
     world.render();
-    world.pace(gap);
-    if (glowTick++ % 5 === 0) $('#now-bar').style.transform = `scaleX(${robot.playing?.id === 'pip-idle' ? 0 : Math.min(1, robot.time / robot.length)})`;
-  }
-  requestAnimationFrame(frame);
-  window.bp7 = { robot, world, perform, tick(s, dt = 1 / 60) { for (let i = 0; i < s / dt; i++) { follow(); eyes(); world.update(dt); } world.render(); }, get stage() { return stage; }, get gen() { return gen; } }; // for the console and tests
+    const clip = window.clip; // a recording of the same entrance, already playing (see index.html)
+    if (!clip) root.classList.add('scene');
+    let last = performance.now(), glowTick = 0;
+    const frame = (time) => {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (time - last) / 1000), gap = time - last;
+      last = time;
+      const covered = $('#faq').getBoundingClientRect().top <= 0;
+      if (!world || document.hidden || covered || dt <= 0 || !root.classList.contains('scene')) return;
+      follow(); eyes();
+      world.update(dt, { still: paused || (reduced.matches && robot?.playing?.id === 'pip-idle'), reduced: reduced.matches });
+      if (world.entering && world.back >= 0) next({});
+      world.render();
+      if (!robot) return;
+      world.pace(gap);
+      if (glowTick++ % 5 === 0) $('#now-bar').style.transform = `scaleX(${robot.playing?.id === 'pip-idle' ? 0 : Math.min(1, robot.time / robot.length)})`;
+    };
+    requestAnimationFrame(frame);
+    addEventListener('resize', () => { for (const l of labels) { l.side = 0; l.el.removeAttribute('style'); } world.resize(); measure(); });
+    new ResizeObserver(measure).observe(document.body);
+
+    const r = await coming, items = r.spec.items;
+    for (const l of labels) l.item = items.findIndex((i) => i.stem === l.stem && (!l.link || i.link === l.link));
+    world.kin = (a, b) => items[a].stem === items[b].stem || (items[b].stem === 'v6_lamp_diffuser' && items[a].stem === 'v6_ref_led_strip') || (/antenna/.test(items[b].stem) && /antenna/.test(items[a].stem));
+    await r.play('pip-idle');
+    r.update(0, true); r.update(0, true);
+    // It is already stepping through the ring when you first see it
+    const enter = !reduced.matches && scrollY < innerHeight * 0.4;
+    if (enter) { await r.play('stroll-stroll', { fadeIn: 0.01, start: 0.1 }); world.entering = true; world.back = -0.3; }
+    world.meet(r); robot = r; r.onEnd = next;
+    if (clip && enter) { // pick up the walk at the very step the recording has reached
+      let t = 0;
+      const catchUp = async () => { for (; t < clip.currentTime; t += 1 / 60) { eyes(); world.update(1 / 60); if (world.entering && world.back >= 0) { next({}); await new Promise((ok) => setTimeout(ok)); } } };
+      await catchUp(); world.render(); await catchUp(); world.render();
+      last = performance.now();
+    }
+    if (clip) { root.classList.add('scene'); setTimeout(() => clip.remove(), 400); }
+    if (!enter && stage !== 'hero') { const now = stage; stage = 'hero'; arrive(now); }
+  } catch (e) { console.error(e); root.classList.add('flat'); $('#load').remove(); window.clip?.remove(); world = null; return; }
+  picker(); hands();
+  root.classList.add('ready');
+  setTimeout(refine, 3500);
+  window.bp7 = { robot, world, perform, tick(s, dt = 1 / 60) { for (let i = 0; i < s / dt; i++) { follow(); eyes(); world.update(dt); if (world.entering && world.back >= 0) next({}); } world.render(); }, get stage() { return stage; }, get gen() { return gen; } }; // for the console and tests
 }
 start();

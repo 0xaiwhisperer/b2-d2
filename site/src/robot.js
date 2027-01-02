@@ -9,11 +9,13 @@ export const JOINTS = ['left_hip_yaw', 'left_hip_roll', 'left_hip_pitch', 'left_
 const NECK = 10, PITCH = 11, YAW = 12, ROLL = 13;
 const UP = new THREE.Vector3(0, 0, 1);
 
-export async function loadRobot(progress) {
+// A light BP-7 comes first so it can walk in at once; refine() then swaps in the full detail
+export async function loadRobot() {
   const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
-  const [spec, res] = await Promise.all([get('bp7.json').then((r) => r.json()), get('bp7.bin'), MeshoptDecoder.ready]);
-  const whole = spec.links.at(-1).index, total = whole[0] + whole[1], data = new Uint8Array(total + 8), reader = res.body.getReader();
-  for (let at = 0; ;) { const { done, value } = await reader.read(); if (done) break; data.set(value, at); at += value.length; progress(Math.min(1, at / total)); }
+  const bytes = (f) => get(f).then((r) => r.arrayBuffer()).then((b) => new Uint8Array(b));
+  const list = get('motions/index.json').then((r) => r.json()), early = new Map(['pip-idle', 'stroll-stroll', 'pip-hello'].map((id) => [id, get(`motions/${id}.bin`).catch(() => null)]));
+  list.catch(() => {});
+  const [spec, data] = await Promise.all([get('bp7.json').then((r) => r.json()), bytes('bp7-first.bin'), MeshoptDecoder.ready]);
 
   const offsets = new Float32Array(128 * 4), offsetTex = new THREE.DataTexture(offsets, 128, 1, THREE.RGBAFormat, THREE.FloatType);
   offsetTex.needsUpdate = true;
@@ -23,17 +25,20 @@ export async function loadRobot(progress) {
   shared.ledTex.value = ledTex;
 
   const paint = toonMaterial(), line = lineMaterial(), depth = depthMaterial(), links = {}, meshes = [];
-  for (const l of spec.links) {
+  const shape = (link, l, data) => {
     const read = ([at, n], size, count, index) => { const out = new Uint8Array(size * count), src = data.subarray(at, at + n); index ? MeshoptDecoder.decodeIndexBuffer(out, count, size, src) : MeshoptDecoder.decodeVertexBuffer(out, count, size, src); return out; };
     const q = new Uint16Array(read(l.pos, 8, l.n).buffer), pos = new Float32Array(l.n * 3);
-    for (let i = 0; i < l.n; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = l.min[k] + (q[i * 4 + k] / 65535) * l.scale;
+    for (let i = 0; i < l.n; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = link.min[k] + (q[i * 4 + k] / 65535) * link.scale;
     const extra = new THREE.InterleavedBuffer(read(l.extra, 8, l.n), 8), g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int8Array(read(l.nor, 4, l.n).buffer), 4), 3, 0, true));
     g.setAttribute('paint', new THREE.InterleavedBufferAttribute(extra, 4, 0, true));
     g.setAttribute('part', new THREE.InterleavedBufferAttribute(extra, 2, 4, false));
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(read(l.index, 4, l.i, true).buffer), 1));
-    const m = new THREE.Mesh(g, paint);
+    return g;
+  };
+  for (const l of spec.links) {
+    const m = new THREE.Mesh(shape(l, l.first, data), paint);
     Object.assign(m, { castShadow: true, receiveShadow: true, customDepthMaterial: depth, frustumCulled: false });
     Object.assign(m.userData, { paint, line });
     m.layers.enable(1);
@@ -72,10 +77,10 @@ export async function loadRobot(progress) {
   const chestItem = spec.items.findIndex((i) => i.stem === 'lamp_body_front'), lensItem = spec.items.findIndex((i) => i.stem === 'v6_ref_glass_lens'), chestHome = chest.position.clone(), eyeHome = eye.position.clone();
 
   // ---- motions
-  const index = new Map((await (await get('motions/index.json')).json()).map((m) => [m.id, m])), clips = new Map();
+  const index = new Map((await list).map((m) => [m.id, m])), clips = new Map();
   function clip(id) {
     if (!clips.has(id)) clips.set(id, (async () => {
-      const m = index.get(id), n = m.frames, b = await (await get(`motions/${id}.bin`)).arrayBuffer(), raw = new Int16Array(b, 0, n * 23), led = new Uint8Array(b, n * 46);
+      const m = index.get(id), n = m.frames, b = await ((await early.get(id)) || (await get(`motions/${id}.bin`))).arrayBuffer(), raw = new Int16Array(b, 0, n * 23), led = new Uint8Array(b, n * 46);
       const c = { ...m, n, led, z: new Float32Array(n), tilt: new Float32Array(n * 4), step: new Float32Array(n * 3), joints: new Float32Array(n * 16) }, q = new THREE.Quaternion(), turn = new THREE.Quaternion();
       let px = 0, py = 0, pyaw = 0;
       for (let i = 0; i < n; i++) {
@@ -150,6 +155,16 @@ export async function loadRobot(progress) {
       ledTex.needsUpdate = true;
       robot.glow.setRGB(r / 9180, g / 9180, b / 9180, THREE.SRGBColorSpace);
       if (!still && t * FPS >= now.n - 1) robot.onEnd?.(now);
+    },
+    // Full detail, one piece per frame so nothing stutters
+    async refine() {
+      const all = await bytes('bp7.bin');
+      for (const [n, l] of spec.links.entries()) {
+        await new Promise((ok) => requestAnimationFrame(ok));
+        const old = meshes[n].geometry;
+        meshes[n].geometry = shape(l, l, all);
+        old.dispose();
+      }
     },
     // Moves parts out from the body; the eye and the chest light go with theirs
     pulled() {

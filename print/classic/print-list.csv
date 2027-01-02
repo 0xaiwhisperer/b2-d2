@@ -43,8 +43,6 @@ v6_lamp_belly_cover.stl,1,18.3,83.4,55.4,4.39
 v6_lamp_bearing_block.stl,1,57.6,54,18.2,11.03
 v6_lamp_shell_rear.stl,1,112.9,112.7,46,17.29
 v6_lamp_rear_cap.stl,1,88.8,88.6,37,10.44
-v6_lamp_face.stl,1,103.8,103.8,16.4,22.94
-v6_eye_retainer.stl,1,40.5,40.4,3,0.99
 v6_lamp_led_carrier.stl,1,117.1,116.9,2,7.49
 v6_lamp_diffuser.stl,1,118.3,117.3,16.2,8.64
 v6_lamp_tray.stl,1,6.4,66,123,14.27
@@ -52,5 +50,8 @@ v6_lamp_speaker_plate.stl,1,46.3,57.4,21.5,4.15
 v6_lamp_speaker_strap.stl,1,9,57,3,1.48
 lamp_mount_cradle.stl,1,46.5,117.1,10.5,31.46
 lamp_mount_clamp_bar.stl,2,38,18.3,3.2,2.17
+v8_lcd_face.stl,1,103.8,103.8,16.4,22.71
+v8_lcd_bezel.stl,1,39.9,39.9,3.8,0.57
+v8_lcd_retainer.stl,1,40.4,40.4,3,1.07
 v6_lamp_antenna_left.stl,1,74.5,5.2,14,1.75
 v6_lamp_antenna_right.stl,1,74.5,5.2,14,1.75

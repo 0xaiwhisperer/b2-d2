@@ -5,20 +5,21 @@
 <b><a href="#whats-inside">What's inside</a></b> &nbsp;·&nbsp;
 <b><a href="#it-has-a-mood-for-that">Moods</a></b> &nbsp;·&nbsp;
 <b><a href="#print-one">Print one</a></b> &nbsp;·&nbsp;
-<b><a href="#run-it-on-your-computer">Run it</a></b>
+<b><a href="#run-it-on-your-computer">Run it</a></b> &nbsp;·&nbsp;
+<b><a href="#why-a-token">Token</a></b>
 </p>
 
-BP-7 is a real walking robot, about as tall as your knee. It has one glass eye, a ring of 36 lights around it, two antennas for eyebrows and a speaker for a voice. It struts, sulks, giggles, dozes off and sneezes.
+BP-7 is a real walking robot, about as tall as your knee. It has one round eye: a small screen behind glass, with a ring of 36 lights around it. It also has two antennas for eyebrows and a speaker for a voice. It struts, sulks, giggles, dozes off and sneezes.
 
 This repo holds its full 3D model, the files to print it, 57 motions with their lights and sounds, a studio to pose and film it in, and its website.
 
-<p align="center"><img src="docs/images/film.webp" width="100%" alt="Short film of BP-7 dancing on a sideboard in the sun, walking across a wooden floor, and standing by a lamp at night"></p>
+<p align="center"><img src="docs/images/walk.webp" width="100%" alt="BP-7 walking past a neon sign on a rooftop at sunset, across a desert, and through falling snow"></p>
 <table><tr>
-<td width="33%"><img src="docs/images/film-shelf.webp" alt="BP-7 on a sideboard in evening sun"></td>
-<td width="33%"><img src="docs/images/film-walk.webp" alt="BP-7 walking across a wooden floor"></td>
-<td width="33%"><img src="docs/images/film-lamp.webp" alt="BP-7 beside a glowing lamp at night"></td>
+<td width="33%"><img src="docs/images/photo-garden.webp" alt="BP-7 standing on a garden table in the sun"></td>
+<td width="33%"><img src="docs/images/photo-arcade.webp" alt="BP-7 laughing on a glowing arcade floor under a sign with its name"></td>
+<td width="33%"><img src="docs/images/photo-moon.webp" alt="BP-7 on the moon, with the Earth behind it"></td>
 </tr></table>
-<p align="center"><sub>Rendered in Blender from the same 3D model you'd print.</sub></p>
+<p align="center"><sub>Rendered in Blender from the 3D model. The walks are its own trained motions.</sub></p>
 
 ## Spin it around
 
@@ -39,10 +40,10 @@ To work with the model, take **[docs/bp-7.glb](docs/bp-7.glb)** into Blender: it
 | **Brain** | Raspberry Pi 5, tucked inside its head |
 | **Muscles** | 14 STS3215 bus servos for legs, neck and head, plus 2 small ones for the antennas |
 | **Balance** | BNO055 motion sensor |
-| **Face** | 40 mm glass lens in a ring of 36 lights |
+| **Face** | A round 1.28 inch LCD behind a 40 mm glass lens, in a ring of 36 lights |
 | **Voice** | 40 mm speaker |
 | **Power** | Two battery cells, charged over USB-C |
-| **Body** | 3D printed from 55 different files, with soft TPU soles |
+| **Body** | 3D printed from 56 different files, with soft TPU soles |
 
 ## It has a mood for that
 
@@ -61,16 +62,18 @@ You'll find them in [studio/model/motions](studio/model/motions). The easiest wa
 
 ## One robot, more faces
 
-<p align="center"><img src="docs/images/faces.webp" width="100%" alt="Two versions with a pixel face: one in white and green, one striped like a bee in yellow and black"></p>
+<p align="center"><img src="docs/images/faces.webp" width="100%" alt="Eight close-ups of BP-7, each with a different look in its eye: happy, laughing, in love, winking, surprised, angry, sad and sleepy"></p>
 
-Swap the glass eye for a round LED matrix and it gets a pixel face with its own expressions. On the right is that version dressed as a bee, in just two filament colours. Its stripes follow the layers, so eight shells need only 16 colour changes. The matrix parts are drawn from photos of the board, so measure yours before you print them.
+BP-7's eye is a screen, so it can smile, wink, glare, tear up or turn into a heart. There are 41 looks so far. The ring of lights around it changes colour to match.
+
+The eye is built around Waveshare's 1.28 inch round LCD, behind a 40 mm glass lens. It takes three printed parts: [the face](print/classic/v8_lcd_face.stl), [a cup that centres the screen](print/classic/v8_lcd_bezel.stl) and [the ring that holds it in](print/classic/v8_lcd_retainer.stl). Some of the board's thicknesses aren't published, so measure yours before you print them.
 
 ## Print one
 
 | Folder | What's in it |
 |:--|:--|
 | [print/classic](print/classic) | The white and green robot, one STL per part, in millimetres. [print-list.csv](print/classic/print-list.csv) has the quantities. |
-| [print/bee](print/bee) | The eight bee shells as two-colour 3MF files, already turned for the bed. [filament-changes.csv](print/bee/filament-changes.csv) has the heights, for printers without a filament changer. Its pixel-face and one-colour parts are written to `studio/exports/bee` when you build the studio. |
+| [print/bee](print/bee) | The eight bee shells as two-colour 3MF files, already turned for the bed. [filament-changes.csv](print/bee/filament-changes.csv) has the heights, for printers without a filament changer. Every other part is the same shape as in `print/classic`. |
 | [print/spares](print/spares) | Two other sizes of the head's bearing block |
 
 STLs whose names differ only after `__` are the colours of one part. Load them together as one object. The notes on fit are in the [studio's README](studio/README.md#worth-knowing), worth reading first.
@@ -98,8 +101,23 @@ npm start        # http://localhost:4748
 
 <p align="center"><img src="docs/images/planet.webp" width="100%" alt="Cartoon BP-7 strutting around a tiny planet with crystals and little houses"></p>
 
+## Why a token?
+
+Token-based creator fees could provide independent robotics developers with funding for research, hardware and development without relying exclusively on traditional investors.
+
+This introduces the possibility of a decentralized creator economy where individuals can finance technological innovation through community participation, although funding remains uncertain and trading carries financial risks.
+
+**$BP7 contract address, on Solana:**
+
+```
+Ex8CpQaTaT6Uzrsgx1tfJVg3FSu8baxRbct3ErALmfun
+```
+
+Check that it matches the one on [beepee7.dev](https://beepee7.dev) before you do anything with it. [View the token on Solscan](https://solscan.io/token/Ex8CpQaTaT6Uzrsgx1tfJVg3FSu8baxRbct3ErALmfun).
+
 ## Coming next
 
+- [ ] The code that shows these eyes on the real robot's screen
 - [ ] The Isaac Sim pipeline that BP-7's motions come from
 
 ## Made by

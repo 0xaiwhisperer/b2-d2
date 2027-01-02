@@ -16,10 +16,22 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js" fetchpriority="low"></script>
 </head>
 <body>
 <a class="skip" href="#moods">Skip to BP-7's moods</a>
+<script>
+// BP-7 walks in the moment the page opens: a short recording, placed exactly where the live 3D robot takes over (src/main.js)
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && scrollY < 50 && !/^#(?!top$)./.test(location.hash)) {
+  const w = document.documentElement.clientWidth, h = innerHeight, tall = w / h < .9, c = window.clip = document.createElement('video');
+  const tallness = 1.5 * h / (tall ? 1 : Math.min(1.5, Math.max(1, 1.6 * h / w)));
+  Object.assign(c, { id: 'clip', muted: true, playsInline: true, autoplay: true, preload: 'auto', poster: `img/enter-${tall ? 'tall' : 'wide'}.webp`, src: `img/enter-${tall ? 'tall' : 'wide'}.mp4` });
+  c.setAttribute('muted', ''); c.setAttribute('aria-hidden', 'true');
+  c.style.cssText = `height:${tallness}px;left:${tall ? 50 : 70}%;top:${h * (tall ? .32 : .515)}px`;
+  document.body.append(c);
+  document.documentElement.classList.add('clip');
+}
+</script>
 <canvas id="view" aria-hidden="true"></canvas>
 
 <header>
@@ -49,7 +61,7 @@
       <svg class="ticks" viewBox="0 0 80 60" aria-hidden="true"><path d="M10 52 4 26M36 46 36 8M62 52 74 24"/></svg>
       <p class="lead">A real, knee-high robot that struts, sulks, giggles and sneezes. It's looking for friends all over the world.</p>
       <div class="acts"><a class="btn go" href="#support">Support BP-7</a><a class="btn" href="#moods">Make it dance</a></div>
-      <p class="by"><img src="img/0xaiwhisperer.webp" width="44" height="44" alt=""> Built by <a data-link="social">@0xaiwhisperer</a></p>
+      <p class="by"><img src="img/0xaiwhisperer-small.webp" width="44" height="44" alt=""> Built by <a data-link="social">@0xaiwhisperer</a></p>
     </div>
     <p class="hint">Poke it. Drag to spin it.</p>
     <div id="load" role="status"><span>Waking BP-7 up…</span></div>
@@ -94,13 +106,18 @@
   <section id="support" data-stage="support">
     <div class="side left">
       <h2>Walk with it</h2>
-      <p class="lead">BP-7 has a whole world to see. Here's how you'll be able to help it along.</p>
+      <p class="lead">BP-7 has a whole world to see. Here's how you can help it along.</p>
       <article class="card">
         <h3 data-ca-name>Contract address</h3>
         <div class="copy"><code data-ca>Not live yet</code><button data-copy disabled>Copy</button></div>
         <p data-if-soon>There is no BP-7 token yet. Until an address shows up here, any you see elsewhere isn't ours.</p>
         <p data-if-live>Check that it matches before you do anything with it.</p>
-        <a data-link="token" data-optional>View the token</a>
+        <a data-link="token" data-optional>View the token on Solscan</a>
+      </article>
+      <article class="card" id="why">
+        <h3>Why a token?</h3>
+        <p>Token-based creator fees could provide independent robotics developers with funding for research, hardware and development without relying exclusively on traditional investors.</p>
+        <p>This introduces the possibility of a decentralized creator economy where individuals can finance technological innovation through community participation, although funding remains uncertain and trading carries financial risks.</p>
       </article>
       <article class="card">
         <h3>The build, in the open</h3>
@@ -117,7 +134,7 @@
       <details><summary>Is BP-7 a real robot?</summary><p>Yes. This page uses the same 3D parts the real one is printed from. The ink lines, the neon and the glowing pupil are drawn on for the page.</p></details>
       <details><summary>Are these its real movements?</summary><p>They're the motions trained for the robot, recorded joint by joint in a physics simulator at 50 frames a second. The lights and sounds belong to them too.</p></details>
       <details><summary>Can I build my own?</summary><p>Yes. The 3D model, print files and motions are all in the GitHub repo. BP-7 is based on Open Duck Mini, which is already open source.</p></details>
-      <details><summary>What is the token for?</summary><p>It isn't live yet. What it does, and how it helps the build, will be explained here together with the contract address.</p></details>
+      <details><summary>What is the token for?</summary><p>Its creator fees could help fund BP-7's research, hardware and development. That funding is uncertain, and trading carries financial risks. <a href="#why">Read why there's a token</a>.</p></details>
     </div>
   </section>
 </main>

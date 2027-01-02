@@ -111,3 +111,4 @@ for (const clip of index) {
 }
 fs.writeFileSync(path.join(out, 'motions', 'index.json'), JSON.stringify(list));
 console.log(`${list.length} motions, ${(bytes / 1e6).toFixed(1)} MB; sound ${(sound / 1e6).toFixed(1)} MB`);
+await import('./light.mjs');

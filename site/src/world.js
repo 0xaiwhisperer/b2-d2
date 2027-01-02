@@ -66,11 +66,15 @@ function planetGeometry(rand) {
   return g;
 }
 
-export function createWorld(canvas, robot) {
+// The scene stands on its own at first; the robot steps in with meet() when it has arrived
+export async function createWorld(canvas) {
+  let robot = null;
+  const breathe = () => new Promise((ok) => setTimeout(ok, 16)); // lets the page, and the recording on it, move on
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.NoToneMapping;
+  await breathe();
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.05, 30);
 
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), skyMaterial());
@@ -82,7 +86,6 @@ export function createWorld(canvas, robot) {
   key.shadow.normalBias = 0.004; key.shadow.bias = -0.0006; key.shadow.radius = 1.5;
 
   const holder = new THREE.Group();
-  holder.add(robot.root);
   const ring = new THREE.Group(), blank = blankMaterial();
   const portal = new THREE.Mesh(new THREE.CircleGeometry(0.36, 96), portalMaterial());
   const neon = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.0085, 18, 160), neonMaterial(false));
@@ -104,13 +107,22 @@ export function createWorld(canvas, robot) {
   planet.layers.enable(1);
   scene.add(sky, key, key.target, holder, ring, mirror, floor, planet);
 
+  // A speck made of the robot's materials, so the graphics card has them ready before the robot arrives
+  const speck = new THREE.Mesh(new THREE.BufferGeometry(), toonMaterial());
+  for (const [name, size, type] of [['position', 3, Float32Array], ['normal', 3, Int8Array], ['paint', 4, Uint8Array], ['part', 2, Uint8Array]]) speck.geometry.setAttribute(name, new THREE.BufferAttribute(new type(size * 3), size, name !== 'position' && name !== 'part'));
+  Object.assign(speck, { castShadow: true, receiveShadow: true, frustumCulled: false, customDepthMaterial: depthMaterial() });
+  speck.userData = { paint: speck.material, line: lineMaterial() };
+  speck.layers.enable(1);
+  scene.add(speck);
+
+  await breathe();
   // ---- passes: colour, then ink lines from a second look at the parts, then glow
   const lines = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
   const ink = new ShaderPass(inkPass), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.45, 0.7, 0.95);
   ink.uniforms.lines.value = lines.texture;
   composer.addPass(new RenderPass(scene, camera)); composer.addPass(ink); composer.addPass(bloom); composer.addPass(new OutputPass());
-  const inked = [...robot.meshes, portal, planet];
+  const inked = [speck, portal, planet];
 
   // ---- how far each part comes out, in the page's axes: x to its left, y up, z forward
   const front = { v6_ref_glass_lens: 0.25, v6_eye_retainer: 0.205, v6_lamp_face: 0.16, v6_lamp_diffuser: 0.115, v6_ref_led_strip: 0.085, v6_lamp_led_carrier: 0.05, v6_accent_hood_lip: 0.03, v6_lamp_shell_rear: -0.05, v6_lamp_rear_cap: -0.12, lamp_body_front: 0.12, lamp_body_rear: -0.1, lamp_body_tail_cap: -0.17 };
@@ -139,9 +151,58 @@ export function createWorld(canvas, robot) {
 
   const state = { ...WIDE.hero }, pointer = new THREE.Vector2(), smooth = new THREE.Vector2(), slide = new THREE.Vector2(), v = new THREE.Vector3();
   let w = 1, h = 1, ratio = 1, spin = 0, spinSpeed = 0, dragging = false, idleSpin = 0, clock = 0, slow = 0, quality = 1, blink = 0, focus = -1;
+  function live(dt, still, az) {
+    if (world.entering) { spin = state.az; spinSpeed = 0; idleSpin = 0; } // straight out through the ring
+    else if (!dragging) {
+      spin += spinSpeed * dt; spinSpeed *= Math.exp(-dt * 3); idleSpin += dt;
+      spin = Math.atan2(Math.sin(spin), Math.cos(spin));
+      if (idleSpin > 2.5) spin *= Math.exp(-dt * 1.6);
+    }
+    // The head finds the visitor, wherever the camera is
+    const to = Math.atan2(Math.sin(az - spin - robot.at.yaw), Math.cos(az - spin - robot.at.yaw));
+    robot.look.yaw = clamp(to * 0.62 + smooth.x * 0.55, -1.25, 1.25);
+    robot.look.pitch = clamp(-smooth.y * 0.28, -0.3, 0.3);
+    const idle = robot.playing?.id === 'pip-idle' && !world.entering ? 0.92 * (1 - state.pull) : 0;
+    robot.look.weight += (idle - robot.look.weight) * (1 - Math.exp(-dt * 3.5));
+    robot.update(world.entering ? dt * 1.35 : dt, still); // a spring in its step on the way in
+    blink += still ? 0 : dt;
+    if (blink > 3.9) blink = -Math.random() * 1.5;
+    robot.drawEye(world.eye, clamp(Math.abs(blink - 3.75) / 0.075, 0, 1), smooth.x * (state.az > 0 ? 0.6 : 0.6), smooth.y * 0.6, clock * 3);
+
+    const walkX = robot.moved.y, walkZ = robot.moved.x, cs = Math.cos(spin), sn = Math.sin(spin);
+    if (world.entering) world.back = Math.min(0, world.back + walkZ);
+    else slide.x += cs * walkX + sn * walkZ, slide.y += cs * walkZ - sn * walkX;
+    planet.rotation.x -= walkZ / R;
+    holder.rotation.y = spin;
+    holder.position.x = Math.sin(state.az) * world.back; holder.position.z = Math.cos(state.az) * world.back;
+    holder.position.y = state.pull * 0.1;
+
+    for (let k = 0; k < out.length; k++) {
+      const p = ease(clamp((state.pull * 1.35 - out[k].late), 0, 1)), o = robot.offsets;
+      o[k * 4] = out[k].move.x * p; o[k * 4 + 1] = out[k].move.y * p; o[k * 4 + 2] = out[k].move.z * p;
+      const d = focus >= 0 && !world.kin?.(k, focus) ? 1 : 0;
+      o[k * 4 + 3] += (d - o[k * 4 + 3]) * (1 - Math.exp(-dt * 9));
+    }
+    robot.pulled();
+  }
   const world = {
-    renderer, scene, camera, state, pointer, robot, holder, plan, eye: 'open', entering: false, back: 0, dim: new Float32Array(128),
+    renderer, scene, camera, state, pointer, ink, get robot() { return robot; }, holder, plan, eye: 'open', entering: false, back: 0, dim: new Float32Array(128),
     get tall() { return w / h < 0.9; },
+    // Has the graphics card prepare every drawing program side by side, in the background
+    async warm() {
+      const quads = new THREE.Scene(), flat = new THREE.PlaneGeometry(1, 1), out = composer.passes.at(-1);
+      for (const m of [ink.material, bloom.materialHighPassFilter, ...bloom.separableBlurMaterials, bloom.compositeMaterial, bloom.blendMaterial, out.material, speck.customDepthMaterial]) if (m) quads.add(new THREE.Mesh(m === speck.customDepthMaterial ? speck.geometry : flat, m));
+      const jobs = [];
+      renderer.setRenderTarget(composer.renderTarget1);
+      jobs.push(renderer.compileAsync(scene, camera), renderer.compileAsync(quads, camera));
+      for (const m of inked) m.material = m.userData.line;
+      renderer.setRenderTarget(lines);
+      jobs.push(renderer.compileAsync(scene, camera));
+      for (const m of inked) m.material = m.userData.paint;
+      renderer.setRenderTarget(null);
+      await Promise.all(jobs);
+    },
+    meet(r) { robot = r; holder.add(r.root); r.root.updateMatrixWorld(true); plan(); scene.remove(speck); inked.splice(0, 1, ...r.meshes); },
     resize() {
       w = canvas.clientWidth; h = canvas.clientHeight;
       ratio = Math.min(devicePixelRatio || 1, w < 800 ? 1.75 : 2) * quality;
@@ -177,38 +238,8 @@ export function createWorld(canvas, robot) {
     update(dt, { still = false, reduced = false } = {}) {
       clock += dt; shared.time.value = still ? shared.time.value : clock;
       smooth.lerp(pointer, 1 - Math.exp(-dt * 6));
-      if (world.entering) { spin = state.az; spinSpeed = 0; idleSpin = 0; } // straight out through the ring
-      else if (!dragging) {
-        spin += spinSpeed * dt; spinSpeed *= Math.exp(-dt * 3); idleSpin += dt;
-        spin = Math.atan2(Math.sin(spin), Math.cos(spin));
-        if (idleSpin > 2.5) spin *= Math.exp(-dt * 1.6);
-      }
-      // The head finds the visitor, wherever the camera is
-      const sway = reduced ? 0 : 1, az = state.az + smooth.x * 0.05 * sway, to = Math.atan2(Math.sin(az - spin - robot.at.yaw), Math.cos(az - spin - robot.at.yaw));
-      robot.look.yaw = clamp(to * 0.62 + smooth.x * 0.55, -1.25, 1.25);
-      robot.look.pitch = clamp(-smooth.y * 0.28, -0.3, 0.3);
-      const idle = robot.playing?.id === 'pip-idle' && !world.entering ? 0.92 * (1 - state.pull) : 0;
-      robot.look.weight += (idle - robot.look.weight) * (1 - Math.exp(-dt * 3.5));
-      robot.update(dt, still);
-      blink += still ? 0 : dt;
-      if (blink > 3.9) blink = -Math.random() * 1.5;
-      robot.drawEye(world.eye, clamp(Math.abs(blink - 3.75) / 0.075, 0, 1), smooth.x * (state.az > 0 ? 0.6 : 0.6), smooth.y * 0.6, clock * 3);
-
-      const walkX = robot.moved.y, walkZ = robot.moved.x, cs = Math.cos(spin), sn = Math.sin(spin);
-      if (world.entering) world.back = Math.min(0, world.back + walkZ);
-      else slide.x += cs * walkX + sn * walkZ, slide.y += cs * walkZ - sn * walkX;
-      planet.rotation.x -= walkZ / R;
-      holder.rotation.y = spin;
-      holder.position.x = Math.sin(state.az) * world.back; holder.position.z = Math.cos(state.az) * world.back;
-      holder.position.y = state.pull * 0.1;
-
-      for (let k = 0; k < out.length; k++) {
-        const p = ease(clamp((state.pull * 1.35 - out[k].late), 0, 1)), o = robot.offsets;
-        o[k * 4] = out[k].move.x * p; o[k * 4 + 1] = out[k].move.y * p; o[k * 4 + 2] = out[k].move.z * p;
-        const d = focus >= 0 && !world.kin?.(k, focus) ? 1 : 0;
-        o[k * 4 + 3] += (d - o[k * 4 + 3]) * (1 - Math.exp(-dt * 9));
-      }
-      robot.pulled();
+      const sway = reduced ? 0 : 1, az = state.az + smooth.x * 0.05 * sway;
+      if (robot) live(dt, still, az);
 
       const el = state.el - smooth.y * 0.035 * sway, ce = Math.cos(el);
       v.set(0, state.ty, 0);
@@ -227,7 +258,7 @@ export function createWorld(canvas, robot) {
       neon.material.uniforms.mirror.value = whole ? -1 : 0;
       mirror.visible = floor.visible = state.floor > 0.01;
       portal.material.uniforms.look.value.set(Math.sin(az - turn), Math.sin(el));
-      portal.material.uniforms.tint.value.copy(robot.glow);
+      if (robot) portal.material.uniforms.tint.value.copy(robot.glow);
       floor.material.uniforms.alpha.value = state.floor;
       floor.material.uniforms.slide.value.copy(slide);
       floor.material.uniforms.ring.value.set(ring.position.x, ring.position.z, turn, state.ring);
