@@ -8,7 +8,7 @@ A static site: the real robot in 3D, drawn like the 0xaiwhisperer picture, with 
 
 **Contract address, GitHub and profile link:** fill in `src/config.js`. Links must start with `https://`. Everything marked "soon" switches on by itself.
 
-**Hosting:** live at https://bp7.bot on Vercel (`vercel.json`). If the address changes, change it in the `og:` and `canonical` lines of `index.html` too.
+**Hosting:** live at https://beepee7.dev on Vercel (`vercel.json`). If the address changes, change it in the `og:` and `canonical` lines of `index.html` too.
 
 - `index.html`, `style.css`: words and layout
 - `src/main.js`: page behaviour, names and eyes for each motion, labels

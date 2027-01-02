@@ -22,9 +22,9 @@ This repo holds its full 3D model, the files to print it, 57 motions with their 
 
 ## Spin it around
 
-<p align="center"><a href="https://bp7.bot"><img src="docs/images/spin.webp" width="100%" alt="BP-7 turning on a dark round stand in front of a neon ring, seen from every side"></a></p>
+<p align="center"><a href="https://beepee7.dev"><img src="docs/images/spin.webp" width="100%" alt="BP-7 turning on a dark round stand in front of a neon ring, seen from every side"></a></p>
 
-Want to turn it yourself? Drag BP-7 around at **[bp7.bot](https://bp7.bot)**.
+Want to turn it yourself? Drag BP-7 around at **[beepee7.dev](https://beepee7.dev)**.
 
 To work with the model, take **[docs/bp-7.glb](docs/bp-7.glb)** into Blender: it has the colours, and every joint moves. **[docs/bp-7.stl](docs/bp-7.stl)** is the whole robot as one shape, which you can turn right here on GitHub, in GitHub's single colour.
 
@@ -88,7 +88,7 @@ npm run build
 npm start        # http://localhost:4646
 ```
 
-**The website:** BP-7 as a cartoon you can poke, live at [bp7.bot](https://bp7.bot).
+**The website:** BP-7 as a cartoon you can poke, live at [beepee7.dev](https://beepee7.dev).
 
 ```sh
 cd site
